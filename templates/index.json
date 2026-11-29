@@ -185,7 +185,9 @@
           "stalers",
           "new-arrivals",
           "4-piece",
-          "hood-abaya"
+          "hood-abaya",
+          "hoddie-abaya",
+          "new-arrival"
         ],
         "layout_type": "grid",
         "carousel_on_mobile": true,
