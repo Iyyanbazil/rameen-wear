@@ -213,10 +213,11 @@
           "name": "t:names.product_media",
           "static": true,
           "settings": {
-            "media_type": "image",
+            "media_type": "video",
             "link": "",
+            "video": "shopify://files/videos/WhatsApp Video 2026-11-29 at 11.03.37 PM.mp4",
             "video_loop": true,
-            "video_autoplay": false,
+            "video_autoplay": true,
             "image_position": "cover",
             "video_position": "cover"
           },
@@ -305,6 +306,16 @@
     "product_list_8kR3Hb": {
       "type": "product-list",
       "blocks": {
+        "product_end_divider": {
+          "type": "ornamental-divider",
+          "name": "t:names.divider",
+          "settings": {
+            "color": "#c9584c",
+            "padding-block-start": 48,
+            "padding-block-end": 24
+          },
+          "blocks": {}
+        },
         "static-header": {
           "type": "_product-list-content",
           "name": "t:names.header",
@@ -655,16 +666,6 @@
             "group_UydKWg",
             "buy_buttons"
           ]
-        },
-        "product_end_divider": {
-          "type": "ornamental-divider",
-          "name": "t:names.divider",
-          "settings": {
-            "color": "#c9584c",
-            "padding-block-start": 48,
-            "padding-block-end": 24
-          },
-          "blocks": {}
         }
       },
       "block_order": [
