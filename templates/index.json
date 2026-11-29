@@ -298,7 +298,7 @@
       },
       "name": "t:names.featured_product",
       "settings": {
-        "product": "burgundy-abaya-with-looped-cuffs-and-covered-buttons",
+        "product": "silver-grey-noura-tie-cuff-batwing-abaya-4-piece",
         "layout": "media-left",
         "background_color": "{{ settings.color_palette.background }}",
         "padding-block-start": 0,
