@@ -11,8 +11,6 @@
   "current": {
     "logo_height": 62,
     "logo_height_mobile": 38,
-    "page_background_color": "{{ settings.color_palette.background }}",
-    "page_width": "narrow",
     "page_text_color": "{{ settings.color_palette.foreground }}",
     "type_body_font": "montserrat_n4",
     "type_subheading_font": "montserrat_n4",
@@ -42,8 +40,10 @@
     "type_size_h6": "14",
     "type_letter_spacing_h6": "heading-loose",
     "type_case_h6": "none",
-    "card_hover_effect": "subtle-zoom",
+    "page_background_color": "{{ settings.color_palette.background }}",
+    "page_width": "narrow",
     "section_reveal_enabled": true,
+    "card_hover_effect": "subtle-zoom",
     "badge_position": "top-right",
     "badge_corner_radius": 2,
     "badge_sale_background_color": "{{ settings.color_palette.color2 }}",
@@ -93,6 +93,14 @@
     "variant_button_border_width": 2,
     "variant_button_radius": 0,
     "variant_button_width": "equal-width-buttons",
+    "content_for_index": [],
+    "blocks": {
+      "14060646107696862457": {
+        "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+        "disabled": false,
+        "settings": {}
+      }
+    },
     "color_palette": {
       "background": "#ffffff",
       "foreground": "#000000",
