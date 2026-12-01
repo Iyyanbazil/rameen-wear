@@ -1,4 +1,9 @@
 
+{% comment %}
+  Featured product split layout with configurable media and product details.
+  @example
+  <!-- Add the Product highlight section and select a product. -->
+{% endcomment %}
 
 <script type="application/ld+json">
   {{ section.settings.product | structured_data }}
@@ -70,6 +75,7 @@
 
     @media screen and (min-width: 750px) {
       grid-template-columns: 1fr 1fr;
+      min-height: 740px;
     }
   }
 

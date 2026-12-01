@@ -457,6 +457,29 @@ export class ProductCard extends ProductCardLink {
     if (event.detail.userInitiated) {
       this.#previousSlideIndex = event.detail.index;
     }
+
+    const selectedSlide = event.detail.slide;
+    const slides = this.refs.slideshow?.slides;
+    if (!slides || !(selectedSlide instanceof HTMLElement)) return;
+
+    for (const slide of slides) {
+      const media = /** @type {HTMLElement & {
+       *   loadContent?: (focus?: boolean) => void,
+       *   playMedia?: () => void,
+       *   pauseMedia?: () => void
+       * } | null} */ (slide.querySelector('deferred-media'));
+      if (!media) continue;
+
+      if (slide === selectedSlide) {
+        if (media.hasAttribute('data-media-loaded')) media.playMedia?.();
+        else {
+          media.loadContent?.(false);
+          media.playMedia?.();
+        }
+      } else {
+        media.pauseMedia?.();
+      }
+    }
   };
 
   /**

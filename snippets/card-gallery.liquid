@@ -12,6 +12,12 @@
   assign product = closest.product
   assign block_settings = block.settings
   assign image_sizes = '(min-width: 750px) 50vw, 100vw'
+  assign hosted_product_video = product.media | where: 'media_type', 'video' | first
+  assign external_product_video = product.media | where: 'media_type', 'external_video' | first
+  assign has_product_video = false
+  if hosted_product_video != blank or external_product_video != blank
+    assign has_product_video = true
+  endif
 
   # Check if product has badges and determine position
   assign has_badges = false
@@ -88,12 +94,16 @@
   {{ block.shopify_attributes }}
 >
   {%- if product.media.size > 0 -%}
-    <a
-      class="contents"
-      ref="cardGalleryLink"
-      href="{{ product.url }}"
-      aria-label="{{- product.title -}}"
-    >
+    {% if has_product_video %}
+      <div class="contents">
+    {% else %}
+      <a
+        class="contents"
+        ref="cardGalleryLink"
+        href="{{ product.url }}"
+        aria-label="{{- product.title -}}"
+      >
+    {% endif %}
       {% liquid
         assign featured_media = product.featured_media
 
@@ -135,8 +145,14 @@
           # Sort media so product.featured_media.preview_image comes first as that is the most relevant image to display
           # product.featured_media updates based on search context and filters applied
 
-          assign other_media = product.media | reject: 'src', product.featured_media
-          assign media_list_to_show = product.featured_media | concat: other_media
+          assign other_media = product.media | reject: 'id', featured_media.id
+
+          # Prefer video immediately after the featured media so hover previews and
+          # the second carousel position use it when the product has one.
+          assign hosted_video_media = other_media | where: 'media_type', 'video'
+          assign external_video_media = other_media | where: 'media_type', 'external_video'
+          assign non_video_media = other_media | reject: 'media_type', 'video' | reject: 'media_type', 'external_video'
+          assign media_list_to_show = featured_media | concat: hosted_video_media | concat: external_video_media | concat: non_video_media
 
           # Don't overfetch media if we don't need to
           assign max_visible_slide_count = 1
@@ -181,8 +197,13 @@
 
               assign class = media_class | replace: '[media_type]', media.media_type | append: media_class_suffix
 
+              assign preview_image_only = true
+              if media.media_type == 'video' or media.media_type == 'external_video'
+                assign preview_image_only = false
+              endif
+
               capture slideshow_children
-                render 'product-media', media: media, sizes: sizes, loading: loading, preview_image_only: true
+                render 'product-media', media: media, sizes: sizes, loading: loading, preview_image_only: preview_image_only, block: block
               endcapture
 
               render 'slideshow-slide', slide_id: media.id, index: forloop.index0, hidden: hidden, class: class, attributes: attributes, children: slideshow_children, media_fit: media_fit
@@ -210,7 +231,11 @@
           attributes: slideshow_attributes
         %}
       {%- endif -%}
-    </a>
+    {% if has_product_video %}
+      </div>
+    {% else %}
+      </a>
+    {% endif %}
   {% elsif product != blank and product.media.size == 0 %}
     <div class="product-card-gallery__title-placeholder">
       <a

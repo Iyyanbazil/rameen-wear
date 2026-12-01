@@ -1,4 +1,11 @@
 
+{% doc %}
+  Renders configurable image or video media without an additional appearance wrapper.
+
+  @example
+  {% content_for 'block', type: '_media-without-appearance', id: 'media' %}
+{% enddoc %}
+
 {% liquid
   assign unset_image_tag = false
   if block.settings.image_position == 'contain'

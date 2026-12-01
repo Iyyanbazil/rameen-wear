@@ -40,6 +40,34 @@
     height: 100%;
   }
 
+  :is(.product-grid__item, .resource-list__item) .product-card__content {
+    height: 100%;
+  }
+
+  /* Keep card actions aligned when product titles wrap to different line counts. */
+  :is(.product-grid__item, .resource-list__item) .product-grid__card > .buy-buttons-block {
+    margin-block-start: auto;
+  }
+
+  /* Give sale pricing a clear hierarchy without changing product-page prices. */
+  .product-card product-price {
+    margin-block-start: 6px;
+  }
+
+  .product-card product-price .price {
+    font-weight: 500;
+  }
+
+  .product-card product-price .compare-at-price {
+    font-size: 0.875em;
+    font-weight: normal;
+    text-decoration-color: var(--product-card-price-decoration-color, var(--color-foreground));
+  }
+
+  .product-card product-price .price-item__group + .price-item__group {
+    margin-inline-start: 6px;
+  }
+
   /* Product card title truncation - applied on mobile regardless of view */
   @media screen and (max-width: 749px) {
     :is(.product-card, .product-grid__card) :is(h4, .h4) {
