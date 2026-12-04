@@ -144,6 +144,7 @@
   },
   "content": {
     "reviews": "отз.",
+    "no_reviews": "Нет отзывов",
     "no_results_found": "Результатов не найдено",
     "language": "Язык",
     "localization_region_and_language": "Регион и язык",

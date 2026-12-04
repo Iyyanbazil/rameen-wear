@@ -140,6 +140,7 @@
   },
   "content": {
     "reviews": "리뷰",
+    "no_reviews": "리뷰가 없습니다",
     "language": "언어",
     "localization_region_and_language": "지역 및 언어",
     "no_results_found": "결과 없음",

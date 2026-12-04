@@ -140,6 +140,7 @@
   },
   "content": {
     "reviews": "κριτικές",
+    "no_reviews": "Δεν υπάρχουν κριτικές",
     "no_results_found": "Δεν βρέθηκαν αποτελέσματα",
     "language": "Γλώσσα",
     "localization_region_and_language": "Περιοχή και γλώσσα",

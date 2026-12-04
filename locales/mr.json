@@ -239,6 +239,7 @@
     "remove_all_items_confirmation": "तुमच्या कार्टमधून सर्व {{ count }} आयटम्स हटवायचे?",
     "remove_one_item_confirmation": "तुमच्या कार्टमधून 1 आयटम हटवायचा?",
     "reviews": "पुनरावलोकने",
+    "no_reviews": "कोणतीही पुनरावलोकने नाहीत",
     "read_more": "अधिक वाचा...",
     "search_input_label": "शोधा",
     "search_input_placeholder": "शोधा",

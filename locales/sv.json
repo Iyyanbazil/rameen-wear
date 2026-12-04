@@ -140,6 +140,7 @@
   },
   "content": {
     "reviews": "recensioner",
+    "no_reviews": "Inga recensioner",
     "language": "Språk",
     "localization_region_and_language": "Region och språk",
     "no_results_found": "Inga resultat hittades",

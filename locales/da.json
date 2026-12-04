@@ -140,6 +140,7 @@
   },
   "content": {
     "reviews": "anmeldelser",
+    "no_reviews": "Ingen anmeldelser",
     "language": "Sprog",
     "localization_region_and_language": "Område og sprog",
     "no_results_found": "Der blev ikke fundet nogen resultater",

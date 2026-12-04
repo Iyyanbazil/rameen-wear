@@ -239,6 +239,7 @@
     "remove_all_items_confirmation": "کیا آپ اپنے کارٹ سے تمام {{ count }} آئٹم ہٹانا چاہتے ہیں؟",
     "remove_one_item_confirmation": "کیا آپ اپنے کارٹ سے 1 آئٹم ہٹانا چاہتے ہیں؟",
     "reviews": "جائزے",
+    "no_reviews": "کوئی جائزہ نہیں",
     "read_more": "مزید پڑھیں...",
     "search_input_label": "تلاش کریں",
     "search_input_placeholder": "تلاش کریں",

@@ -142,6 +142,7 @@
   },
   "content": {
     "reviews": "recenzije",
+    "no_reviews": "Nema recenzija",
     "no_results_found": "Nema pronađenih rezultata",
     "language": "Jezik",
     "localization_region_and_language": "Regija i jezik",

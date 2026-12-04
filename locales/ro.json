@@ -142,6 +142,7 @@
   },
   "content": {
     "reviews": "recenzii",
+    "no_reviews": "Nicio recenzie",
     "language": "Limba",
     "localization_region_and_language": "Regiunea și limba",
     "no_results_found": "Nu s-a găsit niciun rezultat",

@@ -239,6 +239,7 @@
     "remove_all_items_confirmation": "Queres eliminar os {{ count }} artigos do teu carro?",
     "remove_one_item_confirmation": "Queres eliminar 1 artigo do teu carro?",
     "reviews": "avaliacións",
+    "no_reviews": "Sen recensións",
     "read_more": "Ler máis...",
     "search_input_label": "Buscar",
     "search_input_placeholder": "Buscar",

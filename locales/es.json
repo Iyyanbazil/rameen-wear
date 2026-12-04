@@ -142,6 +142,7 @@
   },
   "content": {
     "reviews": "reseñas",
+    "no_reviews": "Sin reseñas",
     "language": "Idioma",
     "localization_region_and_language": "Región e idioma",
     "no_results_found": "No se han encontrado resultados",

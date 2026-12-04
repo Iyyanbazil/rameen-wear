@@ -239,6 +239,7 @@
     "remove_all_items_confirmation": "Vols eliminar els {{ count }} articles del carretó?",
     "remove_one_item_confirmation": "Vols eliminar 1 article del carretó?",
     "reviews": "ressenyes",
+    "no_reviews": "No hi ha ressenyes",
     "read_more": "Llegeix-ne més...",
     "search_input_label": "Cerca",
     "search_input_placeholder": "Cerca",

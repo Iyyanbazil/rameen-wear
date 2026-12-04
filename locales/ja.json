@@ -140,6 +140,7 @@
   },
   "content": {
     "reviews": "レビュー",
+    "no_reviews": "レビューはありません",
     "language": "言語",
     "localization_region_and_language": "地域と言語",
     "no_results_found": "結果は見つかりませんでした",

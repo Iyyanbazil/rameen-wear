@@ -142,6 +142,7 @@
   },
   "content": {
     "reviews": "recensioni",
+    "no_reviews": "Nessuna recensione",
     "no_results_found": "Nessun risultato trovato",
     "language": "Lingua",
     "localization_region_and_language": "Area geografica e lingua",

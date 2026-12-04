@@ -245,6 +245,7 @@
     "remove_all_items_confirmation": "להסיר את כל {{ count }} הפריטים מהסל שלך?",
     "remove_one_item_confirmation": "להסיר פריט 1 מהסל שלך?",
     "reviews": "חוות דעת",
+    "no_reviews": "אין חוות דעת",
     "read_more": "קרא עוד...",
     "search_input_label": "חיפוש",
     "search_input_placeholder": "חיפוש",

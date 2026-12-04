@@ -140,6 +140,7 @@
   },
   "content": {
     "reviews": "recensies",
+    "no_reviews": "Geen recensies",
     "no_results_found": "Geen resultaten gevonden",
     "language": "Taal",
     "localization_region_and_language": "Regio en taal",

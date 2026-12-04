@@ -239,6 +239,7 @@
     "remove_all_items_confirmation": "உங்கள் கார்ட்டிலிருந்து அனைத்து {{ count }} உருப்படிகளையும் அகற்றவா?",
     "remove_one_item_confirmation": "உங்கள் கார்ட்டிலிருந்து 1 உருப்படியை அகற்றவா?",
     "reviews": "மதிப்புரைகள்",
+    "no_reviews": "மதிப்புரைகள் இல்லை",
     "read_more": "மேலும் படிக்க...",
     "search_input_label": "தேடு",
     "search_input_placeholder": "தேடு",

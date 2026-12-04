@@ -251,6 +251,7 @@
     "remove_all_items_confirmation": "هل تريد إزالة جميع العناصر البالغ عددها {{ count }} من سلة التسوق الخاصة بك؟",
     "remove_one_item_confirmation": "هل تريد إزالة عنصر واحد من سلة التسوق الخاصة بك؟",
     "reviews": "المراجعات",
+    "no_reviews": "لا توجد مراجعات",
     "read_more": "قراءة المزيد...",
     "search_input_label": "بحث",
     "search_input_placeholder": "بحث",

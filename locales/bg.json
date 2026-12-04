@@ -140,6 +140,7 @@
   },
   "content": {
     "reviews": "мнения",
+    "no_reviews": "Няма отзиви",
     "language": "Език",
     "localization_region_and_language": "Регион и език",
     "no_results_found": "Не са открити резултати",

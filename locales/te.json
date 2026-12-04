@@ -239,6 +239,7 @@
     "remove_all_items_confirmation": "మీ కార్ట్ నుండి అన్ని {{ count }} ఐటెమ్‌లను తీసివేయాలా?",
     "remove_one_item_confirmation": "మీ కార్ట్ నుండి 1 ఐటెమ్‌ను తీసివేయాలా?",
     "reviews": "రివ్యూలు",
+    "no_reviews": "సమీక్షలు లేవు",
     "read_more": "మరింత చదవండి...",
     "search_input_label": "సెర్చ్",
     "search_input_placeholder": "సెర్చ్ చేయండి",

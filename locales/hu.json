@@ -140,6 +140,7 @@
   },
   "content": {
     "reviews": "összegzés",
+    "no_reviews": "Nincsenek értékelések",
     "no_results_found": "Nincs találat",
     "language": "Nyelv",
     "localization_region_and_language": "Régió és nyelv",

@@ -1,0 +1,35 @@
+{% doc %}
+  Displays the empty review count in a product card with a separate ratings badge.
+
+  @example
+  <!-- Add the Review count block below a product card's ratings badge. -->
+{% enddoc %}
+
+{% liquid
+  assign product = closest.product
+  assign review_count = product.metafields.reviews.rating_count.value | default: 0
+%}
+
+{% if product != blank and review_count == 0 %}
+  <p class="product-card__review-empty" {{ block.shopify_attributes }}>
+    {{ 'content.no_reviews' | t }}
+  </p>
+{% endif %}
+
+{% stylesheet %}
+  .product-card__review-empty {
+    margin: 0;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:settings.review_count",
+  "tag": null,
+  "presets": [
+    {
+      "name": "t:settings.review_count"
+    }
+  ]
+}
+{% endschema %}

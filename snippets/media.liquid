@@ -3,6 +3,7 @@
 
   @param {object} [block] - The block object
   @param {boolean} [unset_image_tag] - if true, ignores the image focal point in the image
+  @param {boolean} [hide_autoplay_controls] - Hides playback controls when video autoplay is enabled.
 {%- enddoc -%}
 
 {% liquid
@@ -66,12 +67,25 @@
       {{ image_tag }}
     {% endif %}
   {%- elsif show_video -%}
-    {% render 'video',
-      video: block_settings.video,
-      video_autoplay: block_settings.video_autoplay,
-      video_loop: block_settings.video_loop,
-      video_class: 'media-block__media media-block__media--video border-style'
-    %}
+    {% if hide_autoplay_controls and block_settings.video_autoplay and block_settings.video != blank %}
+      {{
+        block_settings.video
+        | video_tag:
+          image_size: '2500x',
+          autoplay: true,
+          loop: block_settings.video_loop,
+          muted: true,
+          controls: false,
+          class: 'media-block__media border-style'
+      }}
+    {% else %}
+      {% render 'video',
+        video: block_settings.video,
+        video_autoplay: block_settings.video_autoplay,
+        video_loop: block_settings.video_loop,
+        video_class: 'media-block__media media-block__media--video border-style'
+      %}
+    {% endif %}
   {%- else -%}
     <div class="media-block__media border-style">
       {{ 'hero-apparel-3' | placeholder_svg_tag }}
@@ -101,6 +115,7 @@
     }
   }
 
+  video.media-block__media,
   deferred-media[class].media-block__media
     :is(.deferred-media__poster-button img, .deferred-media__poster-button ~ video) {
     object-fit: var(--video-position, 'cover');

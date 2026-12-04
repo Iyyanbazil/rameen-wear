@@ -140,6 +140,7 @@
   },
   "content": {
     "reviews": "评价",
+    "no_reviews": "暂无评价",
     "no_results_found": "未找到结果",
     "language": "语言",
     "localization_region_and_language": "区域和语言",

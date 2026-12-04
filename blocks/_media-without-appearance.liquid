@@ -2,6 +2,8 @@
 {% doc %}
   Renders configurable image or video media without an additional appearance wrapper.
 
+  @param {boolean} [hide_autoplay_controls] - Hides playback controls when video autoplay is enabled.
+
   @example
   {% content_for 'block', type: '_media-without-appearance', id: 'media' %}
 {% enddoc %}
@@ -13,7 +15,7 @@
   endif
 %}
 
-{% render 'media', unset_image_tag: unset_image_tag %}
+{% render 'media', unset_image_tag: unset_image_tag, hide_autoplay_controls: hide_autoplay_controls %}
 
 {% schema %}
 {

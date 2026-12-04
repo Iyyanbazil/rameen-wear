@@ -12,6 +12,11 @@
 {%- liquid
   assign product = section.settings.product
   assign gallery_aspect_ratio = product.featured_media.preview_image.aspect_ratio | default: 1
+  assign media_collection = section.settings.media_collection
+  assign show_media_button = false
+  if section.settings.media_button_label != blank and media_collection != blank
+    assign show_media_button = true
+  endif
 
   if section.settings.background_color != blank
     render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
@@ -50,7 +55,40 @@
     "
   >
     {% capture featured_product_media %}
-      {% content_for 'block', type: '_media-without-appearance', id: 'media', closest.product: section.settings.product %}
+      {% capture media %}
+        {% content_for 'block', type: '_media-without-appearance', id: 'media', closest.product: section.settings.product, hide_autoplay_controls: true %}
+      {% endcapture %}
+
+      {% if section.settings.media_eyebrow != blank or section.settings.media_heading != blank or section.settings.media_description != blank or show_media_button %}
+        <div class="featured-product-section__media">
+          {% if section.settings.media_eyebrow != blank or section.settings.media_heading != blank %}
+            <div class="featured-product-section__media-header">
+              {% if section.settings.media_eyebrow != blank %}
+                <p class="featured-product-section__media-eyebrow">{{ section.settings.media_eyebrow | escape }}</p>
+              {% endif %}
+              {% if section.settings.media_heading != blank %}
+                <h3 class="h2 featured-product-section__media-heading">{{ section.settings.media_heading }}</h3>
+                {% render 'ornamental-divider', color: settings.color_palette.color1 %}
+              {% endif %}
+            </div>
+          {% endif %}
+
+          {{ media }}
+
+          {% if section.settings.media_description != blank or show_media_button %}
+            <div class="featured-product-section__media-footer">
+              {% if section.settings.media_description != blank %}
+                <p class="featured-product-section__media-description">{{ section.settings.media_description | escape }}</p>
+              {% endif %}
+              {% if show_media_button %}
+                <a class="button" href="{{ media_collection.url | escape }}">{{ section.settings.media_button_label | escape }}</a>
+              {% endif %}
+            </div>
+          {% endif %}
+        </div>
+      {% else %}
+        {{ media }}
+      {% endif %}
     {% endcapture %}
 
     {% capture featured_product_content %}
@@ -69,12 +107,12 @@
 
 {% stylesheet %}
   .featured-product-section .section-content-wrapper {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     display: grid;
     overflow: hidden;
 
     @media screen and (min-width: 750px) {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       min-height: 740px;
     }
   }
@@ -99,8 +137,79 @@
     }
   }
 
+  .featured-product-section__media {
+    --media-height: auto;
+
+    display: grid;
+    align-content: center;
+    gap: var(--gap-xl);
+    min-width: 0;
+    padding-block: var(--padding-5xl);
+    padding-inline: clamp(var(--padding-lg), 4vw, var(--padding-6xl));
+  }
+
+  .featured-product-section__media > .media-block > .media-block__media {
+    position: relative;
+    height: auto;
+  }
+
+  .featured-product-section__media-header,
+  .featured-product-section__media-footer {
+    display: grid;
+    justify-items: center;
+    gap: var(--gap-xs);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .featured-product-section__media-eyebrow,
+  .featured-product-section__media-heading,
+  .featured-product-section__media-description {
+    margin: 0;
+    color: var(--color-foreground);
+  }
+
+  .featured-product-section__media-eyebrow {
+    font-size: 0.8em;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+
+  .featured-product-section__media-heading.h2 {
+    max-inline-size: 20ch;
+    font-size: min(var(--font-h2--size), clamp(1.75rem, 4vw, 3rem));
+    text-transform: none;
+    text-wrap: balance;
+  }
+
+  .featured-product-section__media-description {
+    max-inline-size: 38ch;
+    text-wrap: pretty;
+  }
+
+  .featured-product-section__media-footer .button {
+    max-inline-size: 100%;
+    margin-block-start: var(--margin-xs);
+  }
+
+  @media screen and (width < 990px) {
+    .featured-product-section .section-content-wrapper:has(> .featured-product-section__media) {
+      min-height: 0;
+    }
+
+    .featured-product-section .section-content-wrapper:has(> .featured-product-section__media) .product-grid__card {
+      --padding-block: var(--padding-lg);
+    }
+
+    .featured-product-section__media {
+      gap: var(--gap-sm);
+      padding-block: var(--padding-lg);
+    }
+  }
+
   @media screen and (max-width: 749px) {
-    .featured-product-section .media-block {
+    .featured-product-section .section-content-wrapper > .media-block,
+    .featured-product-section__media {
       order: -1;
     }
   }
@@ -147,6 +256,35 @@
       "id": "background_color",
       "label": "t:settings.background_color",
       "placeholder": "t:settings.default"
+    },
+    {
+      "type": "header",
+      "content": "t:content.product_media"
+    },
+    {
+      "type": "text",
+      "id": "media_eyebrow",
+      "label": "t:settings.text"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "media_heading",
+      "label": "t:settings.heading"
+    },
+    {
+      "type": "text",
+      "id": "media_description",
+      "label": "t:names.description"
+    },
+    {
+      "type": "text",
+      "id": "media_button_label",
+      "label": "t:settings.button"
+    },
+    {
+      "type": "collection",
+      "id": "media_collection",
+      "label": "t:settings.collection"
     },
     {
       "type": "header",

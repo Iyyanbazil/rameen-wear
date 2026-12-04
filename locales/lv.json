@@ -242,6 +242,7 @@
     "remove_all_items_confirmation": "Vai noņemt visus {{ count }} vienumus no groza?",
     "remove_one_item_confirmation": "Vai noņemt 1 vienumu no groza?",
     "reviews": "atsauksmes",
+    "no_reviews": "Nav atsauksmju",
     "read_more": "Lasīt tālāk...",
     "search_input_label": "Meklēt",
     "search_input_placeholder": "Meklēt",

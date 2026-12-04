@@ -144,6 +144,7 @@
   },
   "content": {
     "reviews": "recenz.",
+    "no_reviews": "Žiadne recenzie",
     "no_results_found": "Nenašli sa žiadne výsledky",
     "language": "Jazyk",
     "localization_region_and_language": "Oblasť a jazyk",

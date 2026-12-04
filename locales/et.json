@@ -239,6 +239,7 @@
     "remove_all_items_confirmation": "Kas eemaldada ostukorvist kõik {{ count }} üksust?",
     "remove_one_item_confirmation": "Kas eemaldada ostukorvist 1 üksus?",
     "reviews": "arvustust",
+    "no_reviews": "Arvustusi pole",
     "read_more": "Loe edasi...",
     "search_input_label": "Otsing",
     "search_input_placeholder": "Otsi",

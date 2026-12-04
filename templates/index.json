@@ -301,6 +301,11 @@
         "product": "silver-grey-noura-tie-cuff-batwing-abaya-4-piece",
         "layout": "media-left",
         "background_color": "{{ settings.color_palette.background }}",
+        "media_eyebrow": "The Noura Collection",
+        "media_heading": "Grace in Every <em>Movement.</em>",
+        "media_description": "Effortless elegance, flowing silhouettes and timeless modesty.",
+        "media_button_label": "Explore Collection",
+        "media_collection": "4-piece",
         "padding-block-start": 0,
         "padding-block-end": 0
       }
@@ -412,10 +417,6 @@
             "padding-inline-end": 0
           },
           "blocks": {
-            "judge_me_reviews_preview_badge_bRRWDk": {
-              "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-              "settings": {}
-            },
             "product_card_gallery_qj3nbW": {
               "type": "_product-card-gallery",
               "name": "t:names.product_card_media",
@@ -535,32 +536,19 @@
                       },
                       "blocks": {}
                     },
-                    "price_MEV7Py": {
-                      "type": "price",
-                      "settings": {
-                        "show_sale_price_first": true,
-                        "show_installments": false,
-                        "show_tax_info": false,
-                        "type_preset": "custom",
-                        "width": "100%",
-                        "alignment": "left",
-                        "font": "var(--font-body--family)",
-                        "font_size": "1rem",
-                        "line_height": "normal",
-                        "letter_spacing": "normal",
-                        "case": "none",
-                        "text_color": "",
-                        "padding-block-start": 0,
-                        "padding-block-end": 0,
-                        "padding-inline-start": 0,
-                        "padding-inline-end": 0
-                      },
-                      "blocks": {}
+                    "judge_me_reviews_preview_badge_bRRWDk": {
+                      "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+                      "settings": {}
+                    },
+                    "no_reviews": {
+                      "type": "_product-card-review-empty",
+                      "settings": {}
                     }
                   },
                   "block_order": [
                     "product_title_nKpHR3",
-                    "price_MEV7Py"
+                    "judge_me_reviews_preview_badge_bRRWDk",
+                    "no_reviews"
                   ]
                 },
                 "swatches_dkNy8U": {
@@ -581,6 +569,28 @@
                 "group_E8xhK7",
                 "swatches_dkNy8U"
               ]
+            },
+            "price_MEV7Py": {
+              "type": "price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "custom",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "1rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "text_color": "",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
             },
             "buy_buttons": {
               "type": "buy-buttons",
@@ -651,7 +661,7 @@
           "block_order": [
             "product_card_gallery_qj3nbW",
             "group_UydKWg",
-            "judge_me_reviews_preview_badge_bRRWDk",
+            "price_MEV7Py",
             "buy_buttons"
           ]
         }

@@ -140,6 +140,7 @@
   },
   "content": {
     "reviews": "รีวิว",
+    "no_reviews": "ไม่มีรีวิว",
     "language": "ภาษา",
     "localization_region_and_language": "ภูมิภาคและภาษา",
     "no_results_found": "ไม่พบผลลัพธ์",

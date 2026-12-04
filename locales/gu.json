@@ -239,6 +239,7 @@
     "remove_all_items_confirmation": "તમારા કાર્ટમાંથી બધી {{ count }} આઇટમ હટાવવી છે?",
     "remove_one_item_confirmation": "તમારા કાર્ટમાંથી 1 આઇટમ હટાવવી છે?",
     "reviews": "રિવ્યૂ",
+    "no_reviews": "કોઈ સમીક્ષાઓ નથી",
     "read_more": "વધુ વાંચો...",
     "search_input_label": "શોધો",
     "search_input_placeholder": "શોધો",

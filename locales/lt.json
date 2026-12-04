@@ -144,6 +144,7 @@
   },
   "content": {
     "reviews": "apžvalgos (-ų; -a)",
+    "no_reviews": "Atsiliepimų nėra",
     "language": "Kalba",
     "localization_region_and_language": "Regionas ir kalba",
     "no_results_found": "Rezultatų nerasta",

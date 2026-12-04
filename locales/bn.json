@@ -239,6 +239,7 @@
     "remove_all_items_confirmation": "আপনার কার্ট থেকে সব {{ count }}টি আইটেম সরাবেন?",
     "remove_one_item_confirmation": "আপনার কার্ট থেকে 1টি আইটেম সরাবেন?",
     "reviews": "রিভিউ",
+    "no_reviews": "কোনো রিভিউ নেই",
     "read_more": "আরও পড়ুন...",
     "search_input_label": "সার্চ করুন",
     "search_input_placeholder": "সার্চ করুন",

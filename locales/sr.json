@@ -242,6 +242,7 @@
     "remove_all_items_confirmation": "Želite li da uklonite sve stavke ({{ count }}) iz korpe?",
     "remove_one_item_confirmation": "Želite li da uklonite 1 stavku iz korpe?",
     "reviews": "recenzije",
+    "no_reviews": "Nema recenzija",
     "read_more": "Pročitaj više...",
     "search_input_label": "Pretraga",
     "search_input_placeholder": "Pretraga",

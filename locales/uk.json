@@ -245,6 +245,7 @@
     "remove_all_items_confirmation": "Видалити всі {{ count }} од. із кошика?",
     "remove_one_item_confirmation": "Видалити 1 одиницю із кошика?",
     "reviews": "відгуки",
+    "no_reviews": "Немає відгуків",
     "read_more": "Читати далі...",
     "search_input_label": "Пошук",
     "search_input_placeholder": "Пошук",

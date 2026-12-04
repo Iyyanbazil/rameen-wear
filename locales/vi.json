@@ -140,6 +140,7 @@
   },
   "content": {
     "reviews": "đánh giá",
+    "no_reviews": "Chưa có đánh giá",
     "language": "Ngôn ngữ",
     "localization_region_and_language": "Khu vực và ngôn ngữ",
     "no_results_found": "Không tìm thấy kết quả nào",

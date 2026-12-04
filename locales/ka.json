@@ -239,6 +239,7 @@
     "remove_all_items_confirmation": "გსურს კალათიდან ყველა {{ count }} ერთეულის ამოშლა?",
     "remove_one_item_confirmation": "გსურს კალათიდან 1 ერთეულის ამოშლა?",
     "reviews": "მიმოხილვები",
+    "no_reviews": "მიმოხილვები არ არის",
     "read_more": "მეტის წაკითხვა...",
     "search_input_label": "ძიება",
     "search_input_placeholder": "ძიება",

@@ -239,6 +239,7 @@
     "remove_all_items_confirmation": "Kendu saskiko {{ count }} produktuak?",
     "remove_one_item_confirmation": "Kendu produktu 1 saskitik?",
     "reviews": "iritziak",
+    "no_reviews": "Ez dago iritzirik",
     "read_more": "Irakurri gehiago...",
     "search_input_label": "Bilatu",
     "search_input_placeholder": "Bilatu",
