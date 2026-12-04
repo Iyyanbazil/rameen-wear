@@ -431,6 +431,10 @@
             "padding-inline-end": 0
           },
           "blocks": {
+            "judge_me_reviews_preview_badge_bRRWDk": {
+              "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+              "settings": {}
+            },
             "product_card_gallery_qj3nbW": {
               "type": "_product-card-gallery",
               "name": "t:names.product_card_media",
@@ -664,6 +668,7 @@
             }
           },
           "block_order": [
+            "judge_me_reviews_preview_badge_bRRWDk",
             "product_card_gallery_qj3nbW",
             "group_UydKWg",
             "buy_buttons"
