@@ -165,6 +165,10 @@
   }
 
   @media screen and (max-width: 749px) {
+    .content-for-layout > .shopify-section:last-child:has(> [data-testid='product-list'] > .section-resource-list__content > .ornamental-divider-block:last-child) {
+      margin-block-end: var(--padding-xs);
+    }
+
     [data-testid='product-list'] .section-resource-list__header :is(h1, h2, h3, h4, h5, h6) {
       font-size: var(--font-size--2xl);
     }

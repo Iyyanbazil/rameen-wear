@@ -74,7 +74,11 @@
 
   @container resource-list-carousel (max-width: 749px) {
     .resource-list__carousel .resource-list__slide {
-      --slide-width: clamp(150px, var(--mobile-card-size, 60cqw), var(--slide-width-max));
+      --slide-width: clamp(
+        150px,
+        calc(var(--mobile-card-size, 60cqw) * var(--resource-list-mobile-card-scale, 1)),
+        var(--slide-width-max)
+      );
     }
   }
 

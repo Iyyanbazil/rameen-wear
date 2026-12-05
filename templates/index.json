@@ -193,7 +193,7 @@
         "carousel_on_mobile": true,
         "columns": 6,
         "mobile_columns": "2",
-        "mobile_card_size": "44cqw",
+        "mobile_card_size": "compact",
         "columns_gap": 11,
         "bento_gap": 8,
         "rows_gap": 10,
@@ -301,6 +301,7 @@
         "product": "silver-grey-noura-tie-cuff-batwing-abaya-4-piece",
         "layout": "media-left",
         "background_color": "{{ settings.color_palette.background }}",
+        "media_background_color": "#f3ede4",
         "media_eyebrow": "The Noura Collection",
         "media_heading": "Grace in Every <em>Movement.</em>",
         "media_description": "Effortless elegance, flowing silhouettes and timeless modesty.",
@@ -318,8 +319,8 @@
           "name": "t:names.divider",
           "settings": {
             "color": "#c9584c",
-            "padding-block-start": 48,
-            "padding-block-end": 24
+            "padding-block-start": 32,
+            "padding-block-end": 12
           },
           "blocks": {}
         },
@@ -352,7 +353,7 @@
             "border_color": "",
             "border_radius": 0,
             "padding-block-start": 0,
-            "padding-block-end": 36,
+            "padding-block-end": 28,
             "padding-inline-start": 0,
             "padding-inline-end": 0
           },
@@ -686,7 +687,7 @@
         "horizontal_alignment": "flex-start",
         "gap": 24,
         "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 45,
+        "padding-block-start": 34,
         "padding-block-end": 14
       }
     }

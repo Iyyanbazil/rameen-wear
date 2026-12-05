@@ -21,6 +21,11 @@
   if section.settings.background_color != blank
     render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
   endif
+
+  assign media_color_id = section.id | append: '-media'
+  if section.settings.media_background_color != blank
+    render 'contrast-override', background_color: section.settings.media_background_color, section_id: media_color_id
+  endif
 -%}
 {% render 'quick-add-styles' %}
 {% render 'quick-add-modal-styles' %}
@@ -36,6 +41,7 @@
 <div
   class="
     featured-product-section
+    featured-product-section--{{ section.settings.layout }}
     section
     section--full-width
     {% if section.settings.background_color != blank %}color-custom-{{ section.id }}{% endif %}
@@ -60,7 +66,7 @@
       {% endcapture %}
 
       {% if section.settings.media_eyebrow != blank or section.settings.media_heading != blank or section.settings.media_description != blank or show_media_button %}
-        <div class="featured-product-section__media">
+        <div class="featured-product-section__media{% if section.settings.media_background_color != blank %} color-custom-{{ media_color_id }}{% endif %}">
           {% if section.settings.media_eyebrow != blank or section.settings.media_heading != blank %}
             <div class="featured-product-section__media-header">
               {% if section.settings.media_eyebrow != blank %}
@@ -112,8 +118,17 @@
     overflow: hidden;
 
     @media screen and (min-width: 750px) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      min-height: 740px;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+
+      &:not(:has(> .featured-product-section__media)) {
+        min-height: 740px;
+      }
+    }
+  }
+
+  .featured-product-section--media-right .section-content-wrapper {
+    @media screen and (min-width: 750px) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
     }
   }
 
@@ -142,15 +157,26 @@
 
     display: grid;
     align-content: center;
+    align-self: stretch;
     gap: var(--gap-xl);
     min-width: 0;
-    padding-block: var(--padding-5xl);
+    min-height: 100%;
+    padding-block: var(--padding-2xl);
     padding-inline: clamp(var(--padding-lg), 4vw, var(--padding-6xl));
   }
 
   .featured-product-section__media > .media-block > .media-block__media {
     position: relative;
     height: auto;
+  }
+
+  .featured-product-section__media > .media-block:has(> video.media-block__media, > .media-block__media--video) {
+    justify-self: center;
+    inline-size: 100%;
+
+    @media screen and (min-width: 750px) {
+      max-inline-size: 640px;
+    }
   }
 
   .featured-product-section__media-header,
@@ -188,15 +214,20 @@
   }
 
   .featured-product-section__media-footer .button {
+    --button-padding-block: var(--padding-sm);
+    --button-padding-inline: var(--padding-xl);
+
+    min-block-size: var(--minimum-touch-target);
     max-inline-size: 100%;
     margin-block-start: var(--margin-xs);
+    border-radius: max(var(--style-border-radius-buttons-primary), var(--style-border-radius-sm));
+
+    @media screen and (width < 600px) {
+      --button-padding-inline: var(--padding-md);
+    }
   }
 
   @media screen and (width < 990px) {
-    .featured-product-section .section-content-wrapper:has(> .featured-product-section__media) {
-      min-height: 0;
-    }
-
     .featured-product-section .section-content-wrapper:has(> .featured-product-section__media) .product-grid__card {
       --padding-block: var(--padding-lg);
     }
@@ -211,6 +242,10 @@
     .featured-product-section .section-content-wrapper > .media-block,
     .featured-product-section__media {
       order: -1;
+    }
+
+    .featured-product-section__media {
+      padding-block: var(--padding-xl);
     }
   }
 
@@ -260,6 +295,12 @@
     {
       "type": "header",
       "content": "t:content.product_media"
+    },
+    {
+      "type": "color",
+      "id": "media_background_color",
+      "label": "t:settings.background_color",
+      "placeholder": "t:settings.default"
     },
     {
       "type": "text",

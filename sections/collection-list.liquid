@@ -31,6 +31,7 @@
     section--{{ section.settings.section_width }}
     {% if section.settings.background_color != blank %}color-custom-{{ section.id }}{% endif %}
     section-resource-list
+    {% if section.settings.mobile_card_size == 'compact' %}section-resource-list--compact-mobile-cards{% endif %}
     spacing-style
     gap-style
   "
@@ -78,6 +79,14 @@
     test_id: 'collections-list-grid'
   %}
 </div>
+
+{% stylesheet %}
+  @media screen and (width < 600px) {
+    .section-resource-list--compact-mobile-cards {
+      --resource-list-mobile-card-scale: 0.92;
+    }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
@@ -189,7 +198,7 @@
     {
       "type": "select",
       "id": "mobile_card_size",
-      "label": "t:settings.mobile_columns",
+      "label": "t:settings.mobile_card_size",
       "options": [
         {
           "value": "60cqw",
@@ -198,6 +207,10 @@
         {
           "value": "44cqw",
           "label": "t:options.two_number"
+        },
+        {
+          "value": "compact",
+          "label": "t:options.compact"
         }
       ],
       "default": "60cqw",

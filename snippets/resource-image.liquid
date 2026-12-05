@@ -88,6 +88,9 @@
         assign calculated_width = 100 | divided_by: section_settings.columns | append: 'vw'
         if section_settings.layout_type == 'carousel' or section_settings.carousel_on_mobile
           assign mobile_width = section_settings.mobile_card_size | default: '60cqw' | replace: 'cqw', 'vw'
+          if section_settings.mobile_card_size == 'compact'
+            assign mobile_width = '(width < 600px) max(150px, 40.48vw), 44vw'
+          endif
         else
           assign mobile_columns = section_settings.mobile_columns | default: 2
           assign mobile_width = 100 | divided_by: mobile_columns | append: 'vw'

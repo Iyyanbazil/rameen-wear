@@ -40,16 +40,13 @@
       {% endif %}
 
       {% if active_hover_effect == 'subtle-zoom' %}
-        .card-hover-effect-subtle-zoom .card-gallery,
-        .card-hover-effect-subtle-zoom .collection-card__image,
-        .card-hover-effect-subtle-zoom .product-card__image {
+        .card-hover-effect-subtle-zoom .collection-card__image {
           overflow: hidden;
           transition: transform var(--hover-transition-duration) var(--hover-transition-timing);
         }
 
-        .card-hover-effect-subtle-zoom .product-card:hover .card-gallery,
+        .card-hover-effect-subtle-zoom .product-card:hover,
         .card-hover-effect-subtle-zoom .collection-card:hover .collection-card__image,
-        .card-hover-effect-subtle-zoom .product-card:hover .product-card__image,
         .card-hover-effect-subtle-zoom .predictive-search-results__card:hover {
           transform: scale(var(--hover-subtle-zoom-amount));
         }

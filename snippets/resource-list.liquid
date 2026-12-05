@@ -55,6 +55,9 @@
   assign rows_gap = settings.rows_gap | default: 16
   assign bento_gap = settings.bento_gap | default: 16
   assign mobile_card_size = settings.mobile_card_size | default: '60cqw'
+  if mobile_card_size == 'compact'
+    assign mobile_card_size = '44cqw'
+  endif
   assign slide_width_max = '450px'
 
   case layout_type
@@ -161,7 +164,7 @@
       --resource-list-column-gap-desktop: {{ mobile_carousel_gap }}px;
       --column-count: {{ settings.columns | default: 3 }};
       --column-count-mobile: 1;
-      --mobile-card-size: {{ settings.mobile_card_size | default: '60cqw' }};
+      --mobile-card-size: {{ mobile_card_size }};
     "
   >
     {% liquid
