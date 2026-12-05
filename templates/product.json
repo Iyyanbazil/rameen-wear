@@ -23,11 +23,12 @@
             "icons_style": "arrow",
             "slideshow_controls_style": "thumbnails",
             "slideshow_mobile_controls_style": "dots",
-            "thumbnail_position": "right",
+            "thumbnail_position": "left",
             "thumbnail_width": 48,
             "thumbnail_radius": 0,
             "aspect_ratio": "adapt",
             "constrain_to_viewport": true,
+            "carousel_media_size": "small",
             "media_fit": "contain",
             "media_radius": 0,
             "extend_media": false,
@@ -52,7 +53,7 @@
             "height": "fit",
             "details_position": "flex-start",
             "gap": 24,
-            "sticky_details_desktop": true,
+            "sticky_details_desktop": false,
             "background_media": "none",
             "background_color": "",
             "video_position": "cover",
@@ -138,14 +139,14 @@
                   "type": "group",
                   "name": "t:names.group",
                   "settings": {
-                    "content_direction": "row",
+                    "content_direction": "column",
                     "vertical_on_mobile": true,
                     "horizontal_alignment": "flex-start",
                     "vertical_alignment": "center",
                     "align_baseline": false,
                     "horizontal_alignment_flex_direction_column": "flex-start",
                     "vertical_alignment_flex_direction_column": "center",
-                    "gap": 24,
+                    "gap": 6,
                     "width": "fill",
                     "custom_width": 100,
                     "width_mobile": "fill",
@@ -177,7 +178,7 @@
                     "price_97GqNF": {
                       "type": "price",
                       "settings": {
-                        "show_sale_price_first": true,
+                        "show_sale_price_first": false,
                         "show_installments": true,
                         "show_tax_info": true,
                         "type_preset": "h4",
@@ -189,7 +190,8 @@
                         "letter_spacing": "normal",
                         "case": "none",
                         "text_color": "{{ settings.color_palette.foreground }}",
-                        "padding-block-start": 4,
+                        "sale_price_color": "#b8232b",
+                        "padding-block-start": 0,
                         "padding-block-end": 0,
                         "padding-inline-start": 0,
                         "padding-inline-end": 0
@@ -201,7 +203,7 @@
                       "settings": {
                         "stars_style": "shaded",
                         "show_number": true,
-                        "text_color": "",
+                        "text_color": "#b8232b",
                         "type_preset": "paragraph",
                         "width": "100%",
                         "alignment": "left"
@@ -210,14 +212,45 @@
                     }
                   },
                   "block_order": [
-                    "price_97GqNF",
-                    "review_QhdEwM"
+                    "review_QhdEwM",
+                    "price_97GqNF"
                   ]
+                },
+                "product_offer": {
+                  "type": "text",
+                  "name": "Offer",
+                  "settings": {
+                    "text": "",
+                    "width": "100%",
+                    "max_width": "none",
+                    "type_preset": "h5",
+                    "text_color": "#a42f28"
+                  }
+                },
+                "product_colors": {
+                  "type": "product-color-options",
+                  "settings": {
+                    "heading": "Color",
+                    "product_1": "sand-beige-noura-tie-cuff-batwing-abaya-4-piece",
+                    "label_1": "Sand Beige",
+                    "color_1": "#ba9b80",
+                    "product_2": "plum-purple-noura-tie-cuff-batwing-abaya-4-piece",
+                    "label_2": "Plum Purple",
+                    "color_2": "#683b6b",
+                    "product_3": "black-noura-tie-cuff-batwing-abaya-4-piece",
+                    "label_3": "Black",
+                    "color_3": "#252324",
+                    "product_4": "silver-grey-noura-tie-cuff-batwing-abaya-4-piece",
+                    "label_4": "Silver Grey",
+                    "color_4": "#a8a6aa"
+                  }
                 }
               },
               "block_order": [
                 "text_nXdFcd",
-                "group_8B3NLh"
+                "group_8B3NLh",
+                "product_offer",
+                "product_colors"
               ]
             },
             "variant_picker": {
@@ -246,6 +279,7 @@
               "type": "buy-buttons",
               "settings": {
                 "stacking": true,
+                "quantity_position": "top",
                 "text_color": "",
                 "show_buy_now": true,
                 "buy_now_label": "Buy now",
@@ -282,7 +316,7 @@
                     "input_background_color": "{{ settings.color_palette.background }}",
                     "input_text_color": "{{ settings.color_palette.foreground }}",
                     "input_border_color": "{{ settings.color_palette.foreground }}",
-                    "border_width": 2,
+                    "border_width": 1,
                     "border_radius": 0
                   },
                   "blocks": {}
@@ -292,9 +326,10 @@
                   "static": true,
                   "settings": {
                     "style_class": "button-custom",
-                    "custom_button_background": "{{ settings.color_palette.foreground }}",
-                    "custom_button_text": "{{ settings.color_palette.background }}",
-                    "custom_button_border": "{{ settings.color_palette.foreground }}"
+                    "text_case": "uppercase",
+                    "custom_button_background": "#c61d25",
+                    "custom_button_text": "#ffffff",
+                    "custom_button_border": "#c61d25"
                   },
                   "blocks": {}
                 },
@@ -310,6 +345,7 @@
             "divider": {
               "type": "_divider",
               "name": "t:names.divider",
+              "disabled": true,
               "settings": {
                 "thickness": 1.5,
                 "corner_radius": "square",
@@ -320,31 +356,72 @@
               },
               "blocks": {}
             },
-            "text": {
-              "type": "product-description",
-              "name": "t:names.product_description",
+            "product_information_accordion": {
+              "type": "accordion",
               "settings": {
-                "text": "{{ closest.product.description }}",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "text_color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "type_preset": "h5",
+                "icon": "caret",
+                "dividers": true
               },
-              "blocks": {}
+              "blocks": {
+                "product_overview": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Why you'll love it",
+                    "open_by_default": true
+                  },
+                  "blocks": {
+                    "text": {
+                      "type": "product-description",
+                      "name": "t:names.product_description",
+                      "settings": {
+                        "text": "{{ closest.product.description }}",
+                        "width": "100%",
+                        "max_width": "normal",
+                        "alignment": "left",
+                        "type_preset": "rte",
+                        "font": "var(--font-body--family)",
+                        "font_size": "1rem",
+                        "line_height": "normal",
+                        "letter_spacing": "normal",
+                        "case": "none",
+                        "wrap": "pretty",
+                        "text_color": "",
+                        "background": false,
+                        "background_color": "#00000026",
+                        "corner_radius": 0,
+                        "padding-block-start": 0,
+                        "padding-block-end": 0,
+                        "padding-inline-start": 0,
+                        "padding-inline-end": 0
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "text"
+                  ]
+                },
+                "care_instructions": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Care instructions",
+                    "open_by_default": false
+                  }
+                },
+                "materials": {
+                  "type": "_accordion-row",
+                  "settings": {
+                    "heading": "Materials",
+                    "open_by_default": true
+                  }
+                }
+              },
+              "block_order": [
+                "product_overview",
+                "care_instructions",
+                "materials"
+              ]
             },
             "disclosures_6A79tk": {
               "type": "disclosures",
@@ -371,20 +448,20 @@
             "variant_picker",
             "buy_buttons",
             "divider",
-            "text",
+            "product_information_accordion",
             "disclosures_6A79tk"
           ]
         }
       },
       "settings": {
         "content_width": "content-center-aligned",
-        "max_width": 1200,
+        "max_width": 1440,
         "desktop_media_position": "left",
         "equal_columns": true,
         "limit_details_width": false,
         "gap": 48,
         "enable_sticky_add_to_cart": true,
-        "background_color": "{{ settings.color_palette.background }}",
+        "background_color": "#fcf3ec",
         "padding-block-start": 32,
         "padding-block-end": 0
       }

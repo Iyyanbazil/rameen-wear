@@ -402,6 +402,9 @@
         {% if block_settings.media_columns == "two" and block_settings.large_first_image%}media-gallery--large-first-image{% endif %}
       {% endif %}
       media-gallery--{{ media_presentation }}
+      {% if media_presentation == 'carousel' and block_settings.aspect_ratio == 'adapt' and block_settings.constrain_to_viewport and block_settings.carousel_media_size == 'small' %}
+        media-gallery--small-carousel
+      {% endif %}
       {% if block_settings.slideshow_mobile_controls_style == 'hint' %}
         media-gallery--hint
       {% endif %}

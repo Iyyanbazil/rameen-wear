@@ -39,7 +39,7 @@
 %}
 
 <product-price
-  class="text-block {{ text_block_classes }} text-{{ block_settings.alignment }} {{ block_settings.type_preset | default: 'paragraph' }} spacing-style"
+  class="text-block {{ text_block_classes }} text-{{ block_settings.alignment }} {{ block_settings.type_preset | default: 'paragraph' }} spacing-style{% if block_settings.sale_price_color != blank %} product-price--sale-accent{% endif %}"
   data-block-id="{{ block.id }}"
   data-product-id="{{ product_resource.id }}"
   style="
@@ -48,6 +48,9 @@
     {% if block_settings.text_color != blank %}
       --color: {{ block_settings.text_color }};
       --color-rgb: {{ block_settings.text_color.rgb }};
+    {% endif %}
+    {% if block_settings.sale_price_color != blank %}
+      --sale-price-color: {{ block_settings.sale_price_color }};
     {% endif %}
     --width: {{ block_settings.width }};
   "
@@ -91,6 +94,17 @@
 </product-price>
 
 {% render 'payment-terms-styles' %}
+
+{% stylesheet %}
+  .product-price--sale-accent [ref='priceContainer']:has(> .price-item--regular) > .price {
+    color: var(--sale-price-color);
+    font-weight: var(--font-weight-bold, bold);
+  }
+
+  .product-price--sale-accent .price-item--regular {
+    font-size: 0.75em;
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
@@ -364,6 +378,12 @@
       "type": "color",
       "id": "text_color",
       "label": "t:settings.text_color",
+      "placeholder": "t:settings.default"
+    },
+    {
+      "type": "color",
+      "id": "sale_price_color",
+      "label": "t:options.accent",
       "placeholder": "t:settings.default"
     },
     {

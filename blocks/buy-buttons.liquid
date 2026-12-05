@@ -72,7 +72,7 @@
           <span class="buy-buttons-block__bar">
         {%- endif -%}
         <div
-          class="product-form-buttons spacing-style{% if block_settings.stacking %} product-form-buttons--stacked{% endif %}"
+          class="product-form-buttons spacing-style{% if block_settings.stacking %} product-form-buttons--stacked{% endif %}{% if block_settings.quantity_position == 'top' %} product-form-buttons--quantity-top{% endif %}"
           style="{% render 'spacing-style', settings: block_settings %}"
           ref="productFormButtons"
         >
@@ -94,7 +94,7 @@
             endif
           -%}
 
-          {%- if has_quantity_rules -%}
+          {%- if has_quantity_rules or block_settings.quantity_position == 'top' -%}
             {%- assign cart_quantity = cart | item_count_for_variant: variant.id -%}
             <div
               class="quantity-label"
@@ -473,6 +473,22 @@
       "id": "stacking",
       "label": "t:settings.always_stack_buttons",
       "default": false
+    },
+    {
+      "type": "select",
+      "id": "quantity_position",
+      "label": "t:names.quantity",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:options.default"
+        },
+        {
+          "value": "top",
+          "label": "t:options.top"
+        }
+      ],
+      "default": "default"
     },
     {
       "type": "color",

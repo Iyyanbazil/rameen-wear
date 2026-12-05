@@ -226,6 +226,23 @@
     },
     {
       "type": "select",
+      "id": "carousel_media_size",
+      "label": "t:settings.height",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:options.default"
+        },
+        {
+          "value": "small",
+          "label": "t:options.small"
+        }
+      ],
+      "default": "default",
+      "visible_if": "{{ block.settings.media_presentation == 'carousel' and block.settings.aspect_ratio == 'adapt' and block.settings.constrain_to_viewport }}"
+    },
+    {
+      "type": "select",
       "id": "media_fit",
       "label": "t:settings.media_fit",
       "options": [

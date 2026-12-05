@@ -19,7 +19,9 @@
 
 <span
   {{ block.shopify_attributes }}
-  style="--add-to-cart-font-case: {{ settings.button_text_case }};"
+  {% if block.settings.text_case == 'uppercase' %}
+    style="--button-text-case-primary: uppercase; --button-text-case-secondary: uppercase;"
+  {% endif %}
 >
   {% render 'add-to-cart-button',
     id: id,
@@ -37,6 +39,22 @@
   "name": "t:names.add_to_cart",
   "tag": null,
   "settings": [
+    {
+      "type": "select",
+      "id": "text_case",
+      "label": "t:settings.button_text_case",
+      "options": [
+        {
+          "value": "default",
+          "label": "t:options.default"
+        },
+        {
+          "value": "uppercase",
+          "label": "t:options.uppercase"
+        }
+      ],
+      "default": "default"
+    },
     {
       "type": "select",
       "id": "style_class",

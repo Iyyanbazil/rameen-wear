@@ -1,0 +1,190 @@
+{% doc %}
+  Links color swatches to individually listed products. The swatches appear on the
+  configured product pages, with the current product's color shown above the links.
+
+  @example
+  {% content_for 'block', type: 'product-color-options', id: 'product-colors' %}
+{% enddoc %}
+
+{% liquid
+  # The resource pickers are color choices. Selection follows the storefront route.
+  assign current_product = product
+  assign heading = block.settings.heading
+  assign heading_id = 'ProductColors-' | append: section.id | append: '-' | append: block.id
+%}
+
+{% capture swatches %}
+  {% for index in (1..4) %}
+    {% liquid
+      assign product_setting = 'product_' | append: index
+      assign label_setting = 'label_' | append: index
+      assign color_setting = 'color_' | append: index
+      assign color_product = block.settings[product_setting]
+      assign swatch_color = block.settings[color_setting]
+
+      if color_product == blank or swatch_color == blank
+        continue
+      endif
+
+      assign label = block.settings[label_setting] | default: color_product.title
+      if color_product.id == current_product.id
+        assign selected_label = label
+      endif
+    %}
+    <a
+      class="product-color-options__link"
+      href="{{ color_product.url | escape }}"
+      aria-label="{{ label | escape }}"
+      title="{{ label | escape }}"
+      {% if color_product.id == current_product.id %}
+        aria-current="page"
+      {% endif %}
+    >
+      <span class="swatch swatch--unscaled" style="--swatch-background: {{ swatch_color }};" aria-hidden="true"></span>
+    </a>
+  {% endfor %}
+{% endcapture %}
+
+{% if selected_label != blank %}
+  <div class="product-color-options" role="group" aria-labelledby="{{ heading_id }}" {{ block.shopify_attributes }}>
+    <p id="{{ heading_id }}" class="product-color-options__label">
+      {% if heading != blank %}
+        <strong>{{ heading | escape }}:</strong>
+      {% endif %}
+      {{ selected_label | escape }}
+    </p>
+    <div class="product-color-options__links">{{ swatches }}</div>
+  </div>
+{% endif %}
+
+{% render 'swatch-styles' %}
+
+{% stylesheet %}
+  .product-color-options {
+    font-size: var(--font-paragraph-small--size);
+    overflow-wrap: anywhere;
+  }
+
+  .product-color-options__label {
+    margin: 0;
+  }
+
+  .product-color-options__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap-2xs);
+  }
+
+  .product-color-options__link {
+    display: grid;
+    place-items: center;
+    min-inline-size: var(--minimum-touch-target);
+    min-block-size: var(--minimum-touch-target);
+    color: var(--color-foreground);
+  }
+
+  .product-color-options__link .swatch {
+    border-radius: 50%;
+  }
+
+  .product-color-options__link[aria-current='page'] .swatch {
+    outline: var(--style-border-width) solid currentColor;
+    outline-offset: 3px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.swatches",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:settings.heading"
+    },
+    {
+      "type": "header",
+      "content": "t:settings.product"
+    },
+    {
+      "type": "product",
+      "id": "product_1",
+      "label": "t:settings.product"
+    },
+    {
+      "type": "text",
+      "id": "label_1",
+      "label": "t:settings.label"
+    },
+    {
+      "type": "color",
+      "id": "color_1",
+      "label": "t:settings.color"
+    },
+    {
+      "type": "header",
+      "content": "t:settings.product"
+    },
+    {
+      "type": "product",
+      "id": "product_2",
+      "label": "t:settings.product"
+    },
+    {
+      "type": "text",
+      "id": "label_2",
+      "label": "t:settings.label"
+    },
+    {
+      "type": "color",
+      "id": "color_2",
+      "label": "t:settings.color"
+    },
+    {
+      "type": "header",
+      "content": "t:settings.product"
+    },
+    {
+      "type": "product",
+      "id": "product_3",
+      "label": "t:settings.product"
+    },
+    {
+      "type": "text",
+      "id": "label_3",
+      "label": "t:settings.label"
+    },
+    {
+      "type": "color",
+      "id": "color_3",
+      "label": "t:settings.color"
+    },
+    {
+      "type": "header",
+      "content": "t:settings.product"
+    },
+    {
+      "type": "product",
+      "id": "product_4",
+      "label": "t:settings.product"
+    },
+    {
+      "type": "text",
+      "id": "label_4",
+      "label": "t:settings.label"
+    },
+    {
+      "type": "color",
+      "id": "color_4",
+      "label": "t:settings.color"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.swatches",
+      "category": "t:categories.product"
+    }
+  ]
+}
+{% endschema %}

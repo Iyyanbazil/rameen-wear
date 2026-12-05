@@ -1,41 +1,56 @@
 
+{% doc %}
+  Renders a selectable accordion row with optional rich text and nested blocks.
+
+  @example
+  {% content_for 'block', type: '_accordion-row', id: 'care-instructions' %}
+{% enddoc %}
+
 {% assign block_settings = block.settings %}
-
-{% capture accordion_row_children %}
-  <details
-    class="details"
-    data-testid="accordion-details"
-    {% if block_settings.open_by_default %}
-      open
-    {% endif %}
-    {{ block.shopify_attributes }}
-  >
-    <summary class="details__header">
-      {% render 'icon-or-image',
-        icon: block_settings.icon,
-        image_upload: block_settings.image_upload,
-        width: block_settings.width,
-        class_name: 'details__icon'
-      %}
-      {{ block_settings.heading }}
-      <span class="svg-wrapper icon-caret icon-animated">
-        {{- 'icon-caret.svg' | inline_asset_content -}}
-      </span>
-      <span class="svg-wrapper icon-plus">
-        {{- 'icon-plus.svg' | inline_asset_content -}}
-      </span>
-    </summary>
-
-    <div class="details-content">
-      {% content_for 'blocks' %}
-    </div>
-  </details>
+{% capture row_content %}
+  {% if block_settings.body != blank %}
+    <div class="rte">{{ block_settings.body }}</div>
+  {% endif %}
+  {% content_for 'blocks' %}
 {% endcapture %}
-{% render 'accordion-custom-component',
-  children: accordion_row_children,
-  open_by_default_on_desktop: block_settings.open_by_default,
-  open_by_default_on_mobile: block_settings.open_by_default
-%}
+
+{% if row_content != blank or request.design_mode %}
+  {% capture accordion_row_children %}
+    <details
+      class="details"
+      data-testid="accordion-details"
+      {% if block_settings.open_by_default %}
+        open
+      {% endif %}
+      {{ block.shopify_attributes }}
+    >
+      <summary class="details__header">
+        {% render 'icon-or-image',
+          icon: block_settings.icon,
+          image_upload: block_settings.image_upload,
+          width: block_settings.width,
+          class_name: 'details__icon'
+        %}
+        {{ block_settings.heading | escape }}
+        <span class="svg-wrapper icon-caret icon-animated">
+          {{- 'icon-caret.svg' | inline_asset_content -}}
+        </span>
+        <span class="svg-wrapper icon-plus">
+          {{- 'icon-plus.svg' | inline_asset_content -}}
+        </span>
+      </summary>
+
+      <div class="details-content">
+        {{ row_content }}
+      </div>
+    </details>
+  {% endcapture %}
+  {% render 'accordion-custom-component',
+    children: accordion_row_children,
+    open_by_default_on_desktop: block_settings.open_by_default,
+    open_by_default_on_mobile: block_settings.open_by_default
+  %}
+{% endif %}
 
 {% schema %}
 {
@@ -61,6 +76,11 @@
       "id": "open_by_default",
       "label": "t:settings.open_row_by_default",
       "default": false
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "t:settings.text"
     },
     {
       "type": "header",

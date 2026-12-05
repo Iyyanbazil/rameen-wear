@@ -44,6 +44,29 @@
     flex-basis: 51%;
   }
 
+  .product-form-buttons--quantity-top {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--gap-xs);
+  }
+
+  .product-form-buttons--quantity-top > * {
+    grid-column: 1 / -1;
+    min-inline-size: 0;
+  }
+
+  .product-form-buttons--quantity-top > .quantity-label {
+    grid-column: 1;
+    align-self: center;
+    margin: 0;
+  }
+
+  .product-form-buttons--quantity-top > .quantity-selector-wrapper {
+    grid-column: 2;
+    justify-self: start;
+    max-inline-size: 100%;
+  }
+
   .product-form-buttons button {
     width: 100%;
     padding-block: var(--padding-lg);
