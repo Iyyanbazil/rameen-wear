@@ -543,7 +543,8 @@
                     },
                     "no_reviews": {
                       "type": "_product-card-review-empty",
-                      "settings": {}
+                      "settings": {},
+                      "blocks": {}
                     }
                   },
                   "block_order": [
@@ -586,6 +587,7 @@
                 "letter_spacing": "normal",
                 "case": "none",
                 "text_color": "",
+                "sale_price_color": "",
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
@@ -597,6 +599,7 @@
               "type": "buy-buttons",
               "settings": {
                 "stacking": false,
+                "quantity_position": "default",
                 "text_color": "",
                 "show_buy_now": true,
                 "buy_now_label": "Buy now",
@@ -642,6 +645,7 @@
                   "type": "add-to-cart",
                   "static": true,
                   "settings": {
+                    "text_case": "default",
                     "style_class": "button",
                     "custom_button_background": "{{ settings.color_palette.foreground }}",
                     "custom_button_text": "{{ settings.color_palette.background }}",
@@ -672,10 +676,10 @@
       ],
       "name": "t:names.product_list",
       "settings": {
-        "collection": "all",
+        "collection": "new-arrival",
         "layout_type": "grid",
         "carousel_on_mobile": false,
-        "max_products": 4,
+        "max_products": 16,
         "columns": 4,
         "mobile_columns": "2",
         "mobile_card_size": "60cqw",
