@@ -142,6 +142,7 @@
     // Section header for width and height controls
     "size": "Size",
     "slideshow_width": "Slide width",
+    "show_upcoming_media": "Show upcoming media previews",
     "social_media": "Social media",
     "submit_button": "Submit button",
     "swatches": "Swatches",

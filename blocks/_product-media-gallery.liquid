@@ -31,6 +31,13 @@
       "info": "t:info.carousel_layout_on_mobile"
     },
     {
+      "type": "checkbox",
+      "id": "show_upcoming_media",
+      "label": "t:settings.show_upcoming_media",
+      "default": false,
+      "visible_if": "{{ block.settings.media_presentation == 'carousel' }}"
+    },
+    {
       "type": "header",
       "content": "t:content.grid",
       "visible_if": "{{ block.settings.media_presentation == 'grid' }}"

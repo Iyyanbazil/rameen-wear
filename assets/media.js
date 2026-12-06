@@ -10,7 +10,7 @@ import { DialogCloseEvent, DialogOpenEvent } from '@theme/dialog';
  *
  * @extends {Component<Refs>}
  */
-class DeferredMedia extends Component {
+export class DeferredMedia extends Component {
   /** @type {boolean} */
   isPlaying = false;
 
@@ -61,10 +61,15 @@ class DeferredMedia extends Component {
    * Shows the deferred media content
    */
   showDeferredMedia = () => {
-    this.loadContent(true);
+    this.startPlayback(true);
+  };
+
+  /** @param {boolean} [focus] - Whether to move focus to the player. */
+  startPlayback(focus = false) {
+    this.loadContent(focus);
     this.isPlaying = true;
     this.updatePlayPauseHint(this.isPlaying);
-  };
+  }
 
   /**
    * Loads the content
@@ -90,7 +95,9 @@ class DeferredMedia extends Component {
 
     if (content instanceof HTMLVideoElement && content.hasAttribute('autoplay')) {
       // Force playback for browsers that do not reliably start template-cloned videos from the autoplay attribute alone.
-      content.play();
+      content.play().catch(() => {
+        if (content.paused) this.pauseMedia();
+      });
     }
   }
 
@@ -156,7 +163,7 @@ class DeferredMedia extends Component {
         '*'
       );
     } else {
-      this.#presentedVideo()?.play();
+      this.#presentedVideo()?.play().catch(() => this.pauseMedia());
     }
     this.isPlaying = true;
     this.updatePlayPauseHint(this.isPlaying);

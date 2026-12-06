@@ -160,6 +160,21 @@
     .product-details {
       grid-column: 2 / 3;
     }
+
+    .product-information__grid:has(> .product-information__media > .media-gallery--small-carousel) {
+      --product-information-mobile-width: 25rem;
+
+      > :is(.product-information__media, .product-details) {
+        grid-column: 2 / 3;
+        justify-self: center;
+        min-inline-size: 0;
+        inline-size: min(100%, var(--product-information-mobile-width));
+      }
+
+      > .product-details {
+        margin-block-start: var(--margin-2xl);
+      }
+    }
   }
 
   /* Desktop styles */

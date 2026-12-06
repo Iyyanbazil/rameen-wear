@@ -50,6 +50,12 @@
     gap: var(--gap-xs);
   }
 
+  @media screen and (max-width: 749px) {
+    .product-information .product-form-buttons--quantity-top.product-form-buttons--stacked {
+      row-gap: var(--gap-sm);
+    }
+  }
+
   .product-form-buttons--quantity-top > * {
     grid-column: 1 / -1;
     min-inline-size: 0;

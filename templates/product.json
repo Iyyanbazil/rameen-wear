@@ -17,6 +17,7 @@
           "static": true,
           "settings": {
             "media_presentation": "carousel",
+            "show_upcoming_media": true,
             "media_columns": "two",
             "image_gap": 0,
             "large_first_image": true,
@@ -313,11 +314,11 @@
                   "static": true,
                   "settings": {
                     "input_style": "custom",
-                    "input_background_color": "{{ settings.color_palette.background }}",
+                    "input_background_color": "#fffaf6",
                     "input_text_color": "{{ settings.color_palette.foreground }}",
-                    "input_border_color": "{{ settings.color_palette.foreground }}",
+                    "input_border_color": "#9b7e6d",
                     "border_width": 1,
-                    "border_radius": 0
+                    "border_radius": 24
                   },
                   "blocks": {}
                 },
@@ -446,9 +447,9 @@
           "block_order": [
             "group",
             "variant_picker",
-            "buy_buttons",
             "divider",
             "product_information_accordion",
+            "buy_buttons",
             "disclosures_6A79tk"
           ]
         }
@@ -463,7 +464,7 @@
         "enable_sticky_add_to_cart": true,
         "background_color": "#fcf3ec",
         "padding-block-start": 32,
-        "padding-block-end": 0
+        "padding-block-end": 16
       }
     },
     "product-recommendations": {
@@ -770,7 +771,7 @@
         "section_width": "page-width",
         "gap": 24,
         "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 90,
+        "padding-block-start": 40,
         "padding-block-end": 56
       }
     },

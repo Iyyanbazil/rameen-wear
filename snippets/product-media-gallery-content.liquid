@@ -141,6 +141,17 @@
   else
     assign sorted_media = selected_product.media
   endif
+
+  if section.type == 'product-information' and media_presentation == 'carousel' and selected_product.selected_variant == blank
+    assign opening_videos = selected_product.media | where: 'media_type', 'video'
+    assign external_videos = selected_product.media | where: 'media_type', 'external_video'
+    assign opening_video = opening_videos | concat: external_videos | first
+    if opening_video
+      assign first_media = selected_product.media | where: 'id', opening_video.id
+      assign remaining_media = sorted_media | reject: 'id', opening_video.id
+      assign sorted_media = first_media | concat: remaining_media
+    endif
+  endif
   assign has_image_drop = sorted_media | has: 'media_type', 'image'
 
   # Determine if we're in single column mode (carousel or grid with one column)
@@ -169,6 +180,12 @@
     render 'util-product-media-sizes-attr', block: block, section: section, settings: settings, is_first_image: false, is_single_column: is_single_column, needs_both_sizes: needs_both_sizes
   endcapture
   assign sizes = sizes | strip
+
+  assign small_carousel = false
+  if media_presentation == 'carousel' and block_settings.aspect_ratio == 'adapt' and block_settings.constrain_to_viewport and block_settings.carousel_media_size == 'small'
+    assign small_carousel = true
+    assign sizes = sizes | prepend: '(max-width: 749px) min(25rem, calc(100vw - 32px)), '
+  endif
 
   assign product_media_container_class = 'product-media-container'
   if block_settings.constrain_to_viewport
@@ -402,7 +419,7 @@
         {% if block_settings.media_columns == "two" and block_settings.large_first_image%}media-gallery--large-first-image{% endif %}
       {% endif %}
       media-gallery--{{ media_presentation }}
-      {% if media_presentation == 'carousel' and block_settings.aspect_ratio == 'adapt' and block_settings.constrain_to_viewport and block_settings.carousel_media_size == 'small' %}
+      {% if small_carousel %}
         media-gallery--small-carousel
       {% endif %}
       {% if block_settings.slideshow_mobile_controls_style == 'hint' %}
@@ -421,6 +438,10 @@
   >
     {% capture slides %}
       {% for media in sorted_media %}
+        {% assign autoplay_video = false %}
+        {% if opening_video and forloop.first %}
+          {% assign autoplay_video = true %}
+        {% endif %}
         {% capture children %}
           {%- liquid
               if needs_both_sizes and forloop.first
@@ -432,10 +453,10 @@
           {% if block_settings.aspect_ratio != 'adapt' and block_settings.constrain_to_viewport %}
             <div
               class="product-media-constraint-wrapper">
-              {%- render 'product-media', media: media, sizes: media_sizes, is_main_product_media: forloop.first -%}
+              {%- render 'product-media', media: media, sizes: media_sizes, is_main_product_media: forloop.first, autoplay_video: autoplay_video -%}
             </div>
           {% else %}
-            {%- render 'product-media', media: media, sizes: media_sizes, is_main_product_media: forloop.first -%}
+            {%- render 'product-media', media: media, sizes: media_sizes, is_main_product_media: forloop.first, autoplay_video: autoplay_video -%}
           {% endif %}
         {% endcapture %}
         {% capture class %}
@@ -509,6 +530,22 @@
       animate_arrows: animate_arrows,
       controls: controls
     %}
+
+    {% if media_presentation == 'carousel' and block_settings.show_upcoming_media and sorted_media.size > 1 %}
+      <div class="media-gallery__upcoming" aria-hidden="true">
+        {% for media in sorted_media %}
+          <div ref="upcomingMedia[]" {% if forloop.first or forloop.index > 5 %}hidden{% endif %}>
+            {% if media.preview_image %}
+              {{
+                media.preview_image
+                | image_url: width: 480
+                | image_tag: widths: '120, 240, 360, 480', sizes: 'auto, (min-width: 750px) 13vw, 24vw', loading: 'lazy', alt: ''
+              }}
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
 
     {% if media_presentation == 'grid' %}
       <ul
