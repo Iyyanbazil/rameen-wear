@@ -362,7 +362,7 @@
               "type": "_product-list-text",
               "name": "t:names.collection_title",
               "settings": {
-                "text": "<h3>{{ closest.collection.title }}</h3>",
+                "text": "<h3>All Products</h3>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "center",
@@ -676,7 +676,7 @@
       ],
       "name": "t:names.product_list",
       "settings": {
-        "collection": "new-arrival",
+        "collection": "all",
         "layout_type": "grid",
         "carousel_on_mobile": false,
         "max_products": 16,
