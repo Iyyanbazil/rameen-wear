@@ -353,6 +353,8 @@ export class Slideshow extends Component {
 
     this.#interval = setInterval(() => {
       if (this.matches(':hover') || document.hidden) return;
+      // Product cards move on their own, so respect a reduced motion preference.
+      if (prefersReducedMotion() && this.closest('.product-card')) return;
 
       this.next();
     }, interval);

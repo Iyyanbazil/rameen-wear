@@ -9,6 +9,9 @@
  */
 {
   "accessibility": {
+    "breadcrumb": "Breadcrumb",
+    "wishlist_toggle": "Save {{ title }} to wishlist",
+    "filter_by_collection": "Filter products by collection",
     "account": "Account",
     "active_filters": "Active filters:",
     "cart": "Cart",
@@ -79,6 +82,7 @@
     "link_to_collections": "All collections"
   },
   "actions": {
+    "load_more": "Load more",
     // Quick add button on product cards, shortened version of add to cart
     "add": "Add",
     "add_to_cart": "Add to cart",
@@ -174,6 +178,23 @@
     }
   },
   "content": {
+    "care_fallback": "Please follow the care label on your garment.",
+    "you_save_amount": "You save {{ amount }}",
+    "breadcrumb_home": "Home",
+    "breadcrumb_collections": "Collections",
+    "sku": "SKU",
+    "spec_brand": "Brand",
+    "spec_type": "Type",
+    "spec_colour": "Colour",
+    "spec_set": "Set",
+    "card_colour": "Colour:",
+    "piece_set": "{{ number }}-piece set",
+    "save_amount": "Save {{ amount }}",
+    "all_products_tab": "All",
+    "loading_products": "Loading products",
+    "products_loaded": "Products loaded",
+    "products_load_error": "Products could not be loaded. Please try again.",
+    "no_products_in_collection": "No products in this collection yet.",
     "cancel": "Cancel",
     "discount": "Discount",
     "account_title": "Account",

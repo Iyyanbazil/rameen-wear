@@ -5,6 +5,48 @@
   if section.settings.background_color != blank
     render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
   endif
+
+  assign show_tabs = section.settings.show_collection_tabs
+  assign source_collection = section.settings.collection
+
+  if show_tabs
+    assign all_collection = section.settings.collection | default: collections.all
+
+    assign hidden_handles = '|'
+    for item in section.settings.hidden_collections
+      assign hidden_handles = hidden_handles | append: item.handle | append: '|'
+    endfor
+
+    if section.settings.tab_collections.size > 0
+      assign candidates = section.settings.tab_collections
+    else
+      assign candidates = collections
+    endif
+
+    assign tab_handles = ''
+    for item in candidates
+      assign handle_token = '|' | append: item.handle | append: '|'
+      if item.products_count == 0 or item.handle == all_collection.handle or hidden_handles contains handle_token
+        continue
+      endif
+      assign tab_handles = tab_handles | append: item.handle | append: ','
+    endfor
+    assign tab_handles = tab_handles | split: ','
+
+    if section.settings.show_all_tab or tab_handles.size == 0
+      assign source_collection = all_collection
+    else
+      assign source_collection = collections[tab_handles.first]
+    endif
+
+    # Requests from the tabs render this section on the chosen collection's URL.
+    if request.page_type == 'collection' and collection
+      assign source_collection = collection
+    endif
+  endif
+
+  assign current_page = 1
+  assign total_pages = 1
 %}
 
 <div
@@ -30,9 +72,11 @@
   </div>
 
   {% capture list_items %}
-    {% if section.settings.collection != blank and shop.products_count != 0 %}
-      {% paginate section.settings.collection.products by max_items %}
-        {% for product in section.settings.collection.products limit: max_items %}
+    {% if source_collection != blank and shop.products_count != 0 %}
+      {% paginate source_collection.products by max_items %}
+        {% assign current_page = paginate.current_page %}
+        {% assign total_pages = paginate.pages %}
+        {% for product in source_collection.products limit: max_items %}
         <div
           class="resource-list__item"
         >
@@ -49,7 +93,7 @@
           {% endunless %}
         {% endfor %}
       {% endpaginate %}
-    {% else %}
+    {% elsif show_tabs == false %}
       {% for i in (1..max_items) %}
         <div
           class="resource-list__item"
@@ -69,14 +113,116 @@
     assign list_items_array = list_items | strip | split: '<!--@list/split-->'
   %}
 
-  {% render 'resource-list',
-    list_items: list_items,
-    list_items_array: list_items_array,
-    settings: section.settings,
-    slide_count: max_items,
-    content_type: 'products',
-    test_id: 'resource-list-grid'
-  %}
+  {% if show_tabs %}
+    {% render 'resource-list-styles' %}
+    <script
+      src="{{ 'collection-tabs.js' | asset_url }}"
+      type="module"
+      fetchpriority="low"
+    ></script>
+
+    <collection-tabs-component
+      class="collection-tabs"
+      data-section-id="{{ section.id }}"
+      data-auto-load="{{ section.settings.tabs_auto_load }}"
+      data-loading-text="{{ 'content.loading_products' | t | escape }}"
+      data-loaded-text="{{ 'content.products_loaded' | t | escape }}"
+      data-error-text="{{ 'content.products_load_error' | t | escape }}"
+    >
+      <nav
+        class="collection-tabs__nav"
+        aria-label="{{ 'accessibility.filter_by_collection' | t | escape }}"
+      >
+        <ul
+          class="collection-tabs__list list-unstyled"
+          role="list"
+        >
+          {% if section.settings.show_all_tab %}
+            <li>
+              <a
+                class="collection-tabs__tab"
+                href="{{ all_collection.url }}"
+                aria-current="{% if source_collection.handle == all_collection.handle %}true{% else %}false{% endif %}"
+                ref="tabs[]"
+                on:click="/selectCollection"
+              >
+                {{- 'content.all_products_tab' | t -}}
+              </a>
+            </li>
+          {% endif %}
+          {% for handle in tab_handles %}
+            {% assign tab_collection = collections[handle] %}
+            <li>
+              <a
+                class="collection-tabs__tab"
+                href="{{ tab_collection.url }}"
+                aria-current="{% if source_collection.handle == handle %}true{% else %}false{% endif %}"
+                ref="tabs[]"
+                on:click="/selectCollection"
+              >
+                {{- tab_collection.title | escape -}}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </nav>
+
+      <div
+        class="resource-list resource-list--grid"
+        style="
+          --resource-list-column-gap-desktop: {{ section.settings.columns_gap }}px;
+          --resource-list-row-gap-desktop: {{ section.settings.rows_gap }}px;
+          --resource-list-columns: repeat({{ section.settings.columns }}, minmax(0, 1fr));
+          --resource-list-columns-mobile: repeat({{ section.settings.mobile_columns }}, minmax(0, 1fr));
+          --column-count-mobile: {{ section.settings.mobile_columns }};
+        "
+        data-testid="resource-list-grid"
+        data-collection-tabs-grid
+        ref="grid"
+      >
+        {{- list_items | strip -}}
+      </div>
+
+      <p
+        class="collection-tabs__empty"
+        ref="empty"
+        {% if source_collection.products_count > 0 %}
+          hidden
+        {% endif %}
+      >
+        {{ 'content.no_products_in_collection' | t }}
+      </p>
+
+      {% assign next_page = current_page | plus: 1 %}
+      <a
+        class="collection-tabs__more button button-secondary"
+        href="{{ source_collection.url }}?page={{ next_page }}"
+        ref="loadMore"
+        on:click="/loadMore"
+        data-collection-tabs-more
+        {% if current_page >= total_pages %}
+          hidden
+        {% endif %}
+      >
+        {{- 'actions.load_more' | t -}}
+      </a>
+
+      <p
+        class="visually-hidden"
+        role="status"
+        ref="status"
+      ></p>
+    </collection-tabs-component>
+  {% else %}
+    {% render 'resource-list',
+      list_items: list_items,
+      list_items_array: list_items_array,
+      settings: section.settings,
+      slide_count: max_items,
+      content_type: 'products',
+      test_id: 'resource-list-grid'
+    %}
+  {% endif %}
 
   <div
     class="section-resource-list__content"
@@ -89,6 +235,71 @@
 {% stylesheet %}
   [data-testid='product-list'] {
     --product-list-button-height: 38px;
+  }
+
+  .collection-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap-xl);
+    width: 100%;
+    min-width: 0;
+  }
+
+  .collection-tabs__nav {
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .collection-tabs__nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .collection-tabs__list {
+    display: flex;
+    gap: var(--gap-xs);
+    width: max-content;
+    margin-block: 0;
+    margin-inline: auto;
+    padding: 4px;
+  }
+
+  .collection-tabs__tab {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: var(--padding-lg);
+    border: 1px solid rgb(var(--color-foreground-rgb) / 25%);
+    border-radius: 999px;
+    color: var(--color-foreground);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .collection-tabs__tab:hover {
+    border-color: var(--color-foreground);
+  }
+
+  .collection-tabs__tab[aria-current='true'] {
+    border-color: var(--color-foreground);
+    background: var(--color-foreground);
+    color: var(--color-background);
+  }
+
+  .collection-tabs[aria-busy='true'] [data-collection-tabs-grid] {
+    opacity: 0.5;
+  }
+
+  .collection-tabs__empty {
+    text-align: center;
+  }
+
+  .collection-tabs__more {
+    align-self: center;
+  }
+
+  .collection-tabs :is(.collection-tabs__more, .collection-tabs__empty)[hidden] {
+    display: none;
   }
 
   [data-testid='product-list'] .buy-buttons-block .quantity-selector-wrapper,
@@ -222,6 +433,44 @@
       "type": "collection",
       "id": "collection",
       "label": "t:settings.collection"
+    },
+    {
+      "type": "header",
+      "content": "t:content.collection_tabs"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_tabs",
+      "label": "t:settings.show_collection_tabs",
+      "info": "t:info.collection_tabs",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_all_tab",
+      "label": "t:settings.show_all_tab",
+      "default": true,
+      "visible_if": "{{ section.settings.show_collection_tabs == true }}"
+    },
+    {
+      "type": "collection_list",
+      "id": "tab_collections",
+      "label": "t:settings.collections_to_show",
+      "info": "t:info.collections_to_show",
+      "limit": 50
+    },
+    {
+      "type": "collection_list",
+      "id": "hidden_collections",
+      "label": "t:settings.collections_to_hide",
+      "limit": 50
+    },
+    {
+      "type": "checkbox",
+      "id": "tabs_auto_load",
+      "label": "t:settings.auto_load_products",
+      "default": true,
+      "visible_if": "{{ section.settings.show_collection_tabs == true }}"
     },
     {
       "type": "select",

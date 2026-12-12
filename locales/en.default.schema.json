@@ -33,6 +33,7 @@
     "text": "Text"
   },
   "content": {
+    "collection_tabs": "Collection tabs",
     "visible_if_collection_has_more_products": "Visible if collection has more products than shown",
     "advanced": "Advanced",
     "appearance": "Appearance",
@@ -224,6 +225,9 @@
     "work_quickly_to_ship": "<p>We will work quickly to ship your order as soon as possible. Once your order has shipped, you will receive an email with further information. Delivery times vary depending on your location.</p>"
   },
   "info": {
+    "product_card_autoplay": "Seconds per image. Set to 0 to turn off.",
+    "collection_tabs": "Lets shoppers filter by collection. Always uses the grid layout.",
+    "collections_to_show": "Tabs appear in this order. Leave empty to show every collection.",
     "actions_display_style": "Icons are always used on mobile",
     "applies_on_image_only": "Applies to images only",
     "aspect_ratio_adjusted": "Adjusted in some layouts",
@@ -255,6 +259,9 @@
     "show_physical_stores_help": "Also list locations marked as a physical storefront that have the product in stock, even when they don't offer pickup."
   },
   "names": {
+    "product_boxed_header": "Product summary",
+    "product_feature_tiles": "Product highlights",
+    "product_spec_list": "Product table",
     "column": "Column",
     "product_title": "Product title",
     "custom_liquid": "Custom Liquid",
@@ -424,6 +431,10 @@
     "comparison_slider": "Comparison slider"
   },
   "options": {
+    "spec_care": "Care instructions",
+    "spec_description": "From description",
+    "spec_information": "Product information",
+    "boxed": "Boxed",
     "above_carousel": "Above carousel",
     "accent": "Accent",
     "all": "All",
@@ -749,6 +760,17 @@
     "below_media": "Below media"
   },
   "settings": {
+    "use_theme_banner": "Use the same banner on every collection",
+    "product_page_style": "Page style",
+    "summary_line": "Summary line",
+    "title_contains": "Show on titles containing",
+    "product_card_style": "Card style",
+    "product_card_autoplay": "Boxed card image autoplay",
+    "product_card_wishlist": "Wishlist heart on boxed cards",
+    "show_collection_tabs": "Show collection tabs",
+    "show_all_tab": "Show \"All\" tab",
+    "collections_to_show": "Collections to show",
+    "collections_to_hide": "Collections to hide",
     "accordion": "Accordion",
     "account": "Account",
     "actions_display_style": "Menu style",

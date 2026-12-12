@@ -1,0 +1,22 @@
+{%- doc -%}
+  Outputs a CSS colour for a colour name used in product titles, or nothing.
+
+  @param {string} name - Colour name, for example "Classic Grey"
+
+  @example
+  {% render 'product-colour-value', name: 'Olive Green' %}
+{%- enddoc -%}
+
+{%- liquid
+  # Later matches win, so "Sand Beige" or "Plum Purple" resolve to the more specific entry.
+  assign palette = 'black:#1f1c17,white:#f7f5f0,ivory:#efe8da,silver:#b9b9bd,grey:#66646a,gray:#66646a,silver grey:#b4b2b8,blue:#4a6288,navy:#27314f,red:#a8362f,maroon:#6b2530,pink:#d59ba3,purple:#6f5181,plum:#7d6585,green:#3f6b4a,olive:#656a45,teal:#2f6f6d,brown:#7a5540,beige:#b39b7d,sand:#b39b7d,mocha:#7b5946,petrol:#285064' | split: ','
+  assign lower_name = name | downcase
+  assign match = ''
+  for entry in palette
+    assign pair = entry | split: ':'
+    if lower_name contains pair[0]
+      assign match = pair[1]
+    endif
+  endfor
+  echo match
+-%}

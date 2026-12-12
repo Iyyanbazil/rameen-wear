@@ -1,0 +1,68 @@
+{%- doc -%}
+  Category line and single-colour line for the boxed product card. The card's
+  grid places them, so their position in the markup does not matter.
+
+  @param {object} product - The product object
+
+  @example
+  {% render 'product-card-boxed-details', product: product %}
+{%- enddoc -%}
+
+{%- liquid
+  assign eyebrow = product.metafields.custom.card_eyebrow.value | default: product.type
+  if eyebrow == blank
+    for item in product.collections
+      if item.handle != 'all' and item.handle != 'frontpage'
+        assign eyebrow = item.title
+        break
+      endif
+    endfor
+  endif
+
+  capture colour
+    render 'product-card-meta', product: product, part: 'colour'
+  endcapture
+  assign colour = colour | strip
+
+  # Products with real swatches already show them through the swatches block.
+  assign has_swatches = false
+  assign swatch_color = ''
+  for option in product.options_with_values
+    for value in option.values
+      if value.swatch.color
+        assign option_name = option.name | downcase
+        if option_name == 'color' or option_name == 'colour'
+          assign has_swatches = true
+        endif
+      endif
+    endfor
+  endfor
+
+  assign swatch_color = product.metafields.custom.colour_hex.value
+-%}
+
+{%- liquid
+  if swatch_color == blank and colour != ''
+    capture swatch_color
+      render 'product-colour-value', name: colour
+    endcapture
+    assign swatch_color = swatch_color | strip
+  endif
+-%}
+
+{% if eyebrow != blank %}
+  <p class="product-card__eyebrow">{{ eyebrow | escape }}</p>
+{% endif %}
+
+{% if colour != '' and has_swatches == false %}
+  <p class="product-card__colour">
+    {% if swatch_color != blank %}
+      <span
+        class="product-card__colour-dot"
+        style="--dot-color: {{ swatch_color | escape }};"
+        aria-hidden="true"
+      ></span>
+    {% endif %}
+    <span>{{ 'content.card_colour' | t }} <strong>{{ colour | escape }}</strong></span>
+  </p>
+{% endif %}

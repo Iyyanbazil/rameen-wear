@@ -1,0 +1,164 @@
+{% doc %}
+  A product table for an accordion row.
+
+  "Description" turns description lines written as "<strong>Label</strong> — value"
+  into rows and keeps the other text above them.
+  "Care instructions" lists the short lines under a "Care instructions" line in
+  the description, or a general note when there are none.
+  "Product information" lists facts stored on the product.
+  Text from an "Available Colours" or "Product listing information" line onwards
+  is treated as internal listing data and left out.
+
+  @example
+  {% content_for 'block', type: 'product-spec-list', id: 'specs' %}
+{% enddoc %}
+
+{% assign item = closest.product %}
+
+<div class="product-specs" {{ block.shopify_attributes }}>
+  {% if block.settings.source != 'information' %}
+    {% liquid
+      assign in_care = false
+      assign care_items = ''
+      assign html = item.description | replace: '<br />', '</p>' | replace: '<br/>', '</p>' | replace: '<br>', '</p>' | replace: '</li>', '</p>' | replace: '</h2>', '</p>' | replace: '</h3>', '</p>' | replace: '</h4>', '</p>' | replace: '</div>', '</p>'
+      assign segments = html | split: '</p>'
+    %}
+    {% capture table_rows %}
+      {% for segment in segments %}
+        {% liquid
+          assign plain = segment | strip_html | strip
+          if plain == blank
+            continue
+          endif
+
+          assign lower = plain | downcase
+          if lower contains 'available colours' or lower contains 'product listing'
+            assign listing_at = lower | split: 'available colours' | first | split: 'product listing' | first
+            assign lead = plain | slice: 0, listing_at.size | strip
+            if lead.size > 40
+              echo '<!--intro--><p class="product-specs__intro">' | append: lead | append: '</p><!--/intro-->'
+            endif
+            break
+          endif
+          if lower contains 'care instructions' and plain.size < 25
+            assign in_care = true
+            continue
+          endif
+          if in_care
+            if plain.size <= 70
+              assign care_items = care_items | append: '<li>' | append: plain | append: '</li>'
+              continue
+            endif
+            assign in_care = false
+          endif
+
+          # A row is "Label: value" or "Label — value" with a short label.
+          assign separator = ''
+          assign head = plain | split: ':' | first
+          if plain contains ':' and head.size < 30 and head.size < plain.size
+            assign separator = ':'
+          else
+            assign head = plain | split: '—' | first
+            if plain contains '—' and head.size < 30 and head.size < plain.size
+              assign separator = '—'
+            endif
+          endif
+        %}
+        {% if separator != '' %}
+          {% liquid
+            assign prefix = head | append: separator
+            assign value = plain | remove_first: prefix | strip
+          %}
+          {% if value != '' %}
+            <div class="product-specs__row">
+              <dt>{{ head | strip }}</dt>
+              <dd>{{ value }}</dd>
+            </div>
+          {% endif %}
+        {% elsif plain.size > 40 %}
+          <!--intro--><p class="product-specs__intro">{{ plain }}</p><!--/intro-->
+        {% endif %}
+      {% endfor %}
+    {% endcapture %}
+    {% if block.settings.source == 'care' %}
+      {% if care_items != '' %}
+        <ul class="product-specs__care">{{ care_items }}</ul>
+      {% else %}
+        <p class="product-specs__intro">{{ 'content.care_fallback' | t }}</p>
+      {% endif %}
+    {% else %}
+    {% assign chunks = table_rows | split: '<!--/intro-->' %}
+    {% capture only_rows %}
+      {% for chunk in chunks %}
+        {% if chunk contains '<!--intro-->' %}
+          {% assign pieces_of_chunk = chunk | split: '<!--intro-->' %}
+          {{ pieces_of_chunk.first }}
+        {% else %}
+          {{ chunk }}
+        {% endif %}
+      {% endfor %}
+    {% endcapture %}
+    {% for chunk in chunks %}
+      {% if chunk contains '<!--intro-->' %}
+        {{ chunk | split: '<!--intro-->' | last }}
+      {% endif %}
+    {% endfor %}
+    <dl class="product-specs__table">{{ only_rows }}</dl>
+    {% endif %}
+  {% else %}
+    {% liquid
+      capture colour
+        render 'product-card-meta', product: item, part: 'colour'
+      endcapture
+      capture pieces
+        render 'product-card-meta', product: item, part: 'pieces'
+      endcapture
+      assign colour = colour | strip
+      assign pieces = pieces | strip
+      assign sku = item.selected_or_first_available_variant.sku
+    %}
+    <dl class="product-specs__table">
+      {% if item.vendor != blank %}
+        <div class="product-specs__row"><dt>{{ 'content.spec_brand' | t }}</dt><dd>{{ item.vendor | escape }}</dd></div>
+      {% endif %}
+      {% if item.type != blank %}
+        <div class="product-specs__row"><dt>{{ 'content.spec_type' | t }}</dt><dd>{{ item.type | escape }}</dd></div>
+      {% endif %}
+      {% if colour != '' %}
+        <div class="product-specs__row"><dt>{{ 'content.spec_colour' | t }}</dt><dd>{{ colour | escape }}</dd></div>
+      {% endif %}
+      {% if pieces != '' %}
+        <div class="product-specs__row"><dt>{{ 'content.spec_set' | t }}</dt><dd>{{ 'content.piece_set' | t: number: pieces }}</dd></div>
+      {% endif %}
+      {% if sku != blank %}
+        <div class="product-specs__row"><dt>{{ 'content.sku' | t }}</dt><dd>{{ sku | escape }}</dd></div>
+      {% endif %}
+    </dl>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "t:names.product_spec_list",
+  "tag": null,
+  "settings": [
+    {
+      "type": "select",
+      "id": "source",
+      "label": "t:settings.type",
+      "options": [
+        { "value": "description", "label": "t:options.spec_description" },
+        { "value": "care", "label": "t:options.spec_care" },
+        { "value": "information", "label": "t:options.spec_information" }
+      ],
+      "default": "description"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.product_spec_list",
+      "category": "t:categories.product"
+    }
+  ]
+}
+{% endschema %}

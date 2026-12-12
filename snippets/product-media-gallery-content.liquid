@@ -520,6 +520,16 @@
       {% endcapture %}
     {% endif %}
 
+    {% if section.settings.page_style == 'boxed' %}
+      {% capture overlays %}
+        {% render 'product-card-boxed-badges', product: closest.product %}
+        {% if sorted_media.size > 1 %}
+          <span class="media-counter" aria-hidden="true"><span ref="current">1</span> / {{ sorted_media.size }}</span>
+        {% endif %}
+      {% endcapture %}
+      {% assign slideshow_arrows = slideshow_arrows | append: overlays %}
+    {% endif %}
+
     {% render 'slideshow',
       ref: 'slideshow',
       class: slideshow_class,

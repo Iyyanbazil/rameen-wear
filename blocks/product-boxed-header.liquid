@@ -1,0 +1,132 @@
+{% doc %}
+  Heading area of the boxed product page: collection and SKU, title, summary line,
+  price and links to the same product in other colours.
+
+  Colours are matched by title: "Colour--Name" products with the same Name.
+
+  @example
+  {% content_for 'block', type: 'product-boxed-header', id: 'boxed-header' %}
+{% enddoc %}
+
+{% liquid
+  assign item = closest.product
+
+  assign eyebrow_title = collection.title
+  if collection == blank or collection.handle == 'all' or collection.handle == 'frontpage'
+    assign eyebrow_title = ''
+    for entry in item.collections
+      if entry.handle != 'all' and entry.handle != 'frontpage'
+        assign eyebrow_title = entry.title
+        break
+      endif
+    endfor
+  endif
+
+  capture name
+    render 'product-card-meta', product: item, part: 'title'
+  endcapture
+  capture colour
+    render 'product-card-meta', product: item, part: 'colour'
+  endcapture
+  capture pieces
+    render 'product-card-meta', product: item, part: 'pieces'
+  endcapture
+  assign name = name | strip
+  assign colour = colour | strip
+  assign pieces = pieces | strip
+  assign sku = item.selected_or_first_available_variant.sku
+%}
+
+<div class="product-summary" {{ block.shopify_attributes }}>
+  <div class="product-summary__top">
+    <span class="product-summary__eyebrow">{{ eyebrow_title | escape }}</span>
+    {% if sku != blank %}
+      <span>{{ 'content.sku' | t }} {{ sku | escape }}</span>
+    {% endif %}
+  </div>
+
+  <h1 class="product-summary__title">{{ name | escape }}</h1>
+
+  {% if pieces != '' or block.settings.summary != blank %}
+    <p class="product-summary__line">
+      {% if pieces != '' %}
+        {{ 'content.piece_set' | t: number: pieces }}
+        {% if block.settings.summary != blank %}&middot;{% endif %}
+      {% endif %}
+      {{ block.settings.summary | escape }}
+    </p>
+  {% endif %}
+
+  <div class="product-summary__price">
+    {% content_for 'block', type: 'price', id: 'summary-price', closest.product: item %}
+  </div>
+
+  {% if colour != '' and item.options_with_values.first.name == 'Title' %}
+    {% assign base_name = name | downcase %}
+    <div class="product-summary__colours">
+      <p class="product-summary__colour-label">
+        {{ 'content.card_colour' | t }} <strong>{{ colour | escape }}</strong>
+      </p>
+      <ul class="product-summary__swatches list-unstyled" role="list">
+        {% paginate collections.all.products by 250 %}
+          {% for sibling in collections.all.products %}
+            {% liquid
+              capture sibling_name
+                render 'product-card-meta', product: sibling, part: 'title'
+              endcapture
+              assign sibling_name = sibling_name | strip | downcase
+              if sibling_name != base_name
+                continue
+              endif
+              capture sibling_colour
+                render 'product-card-meta', product: sibling, part: 'colour'
+              endcapture
+              assign sibling_colour = sibling_colour | strip
+              if sibling_colour == ''
+                continue
+              endif
+              capture dot
+                render 'product-colour-value', name: sibling_colour
+              endcapture
+              assign dot = dot | strip
+              assign dot = sibling.metafields.custom.colour_hex.value | default: dot
+            %}
+            <li>
+              <a
+                class="product-summary__swatch{% unless sibling.available %} product-summary__swatch--sold-out{% endunless %}"
+                href="{{ sibling.url }}"
+                style="--dot-color: {{ dot | default: '#cccccc' | escape }};"
+                title="{{ sibling_colour | escape }}"
+                aria-label="{{ sibling_colour | escape }}{% unless sibling.available %} ({{ 'content.product_badge_sold_out' | t }}){% endunless %}"
+                {% if sibling.id == item.id %}
+                  aria-current="page"
+                {% endif %}
+              ></a>
+            </li>
+          {% endfor %}
+        {% endpaginate %}
+      </ul>
+    </div>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "t:names.product_boxed_header",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "summary",
+      "label": "t:settings.summary_line",
+      "default": "Women · Modest wear"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.product_boxed_header",
+      "category": "t:categories.product"
+    }
+  ]
+}
+{% endschema %}

@@ -4,7 +4,9 @@
 
 {% capture children %}
   {% unless product == blank %}
-    {%- if product.available == false or product.compare_at_price > product.price -%}
+    {% if settings.product_card_style == 'boxed' %}
+      {% render 'product-card-boxed-badges', product: product %}
+    {%- elsif product.available == false or product.compare_at_price > product.price -%}
       <div
         class="product-badges product-badges--{{ settings.badge_position }}"
         style="

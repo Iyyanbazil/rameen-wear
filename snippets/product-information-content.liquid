@@ -86,13 +86,17 @@
   class="section-background{% if settings.background_color != blank %} color-custom-{{ section_id }}{% endif %}"
 ></div>
 <div
-  class="product-information section section--{{ content_width }} spacing-style{% if settings.background_color != blank %} color-custom-{{ section_id }}{% endif %} relative"
+  class="product-information{% if settings.page_style == 'boxed' %} product-information--boxed{% endif %} section section--{{ content_width }} spacing-style{% if settings.background_color != blank %} color-custom-{{ section_id }}{% endif %} relative"
   style="{% render 'spacing-style', settings: settings %} --gap: {{ settings.gap }}px;{% if settings.content_width == 'content-center-aligned' %} --full-page-grid-central-column-width: min({{ settings.max_width }}px, calc(100% - var(--page-margin) * 2));{% endif %}"
   data-testid="product-information"
 >
   {% if settings.desktop_media_position == 'left' and product_has_media and request.page_type == 'product' %}
     {% assign product_href = '#ProductInformation-' | append: section_id %}
     {% render 'skip-to-content-link', href: product_href, text: 'accessibility.skip_to_product_info' %}
+  {% endif %}
+  {% if settings.page_style == 'boxed' and product.id != blank %}
+    {% render 'product-breadcrumbs', product: product %}
+    {% render 'product-page-boxed-styles' %}
   {% endif %}
   <product-component
     class="{{ product_grid_class }}"

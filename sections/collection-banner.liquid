@@ -1,5 +1,6 @@
 {% comment %}
-  Collection page banner sourced from custom.cover_image, with collection.image as its fallback.
+  Collection page banner. Shows the theme's shared banner when use_theme_banner is on,
+  otherwise custom.cover_image, with collection.image as its fallback.
   @example
   <!-- Define a collection file-reference metafield with namespace/key custom.cover_image. -->
 {% endcomment %}
@@ -17,7 +18,7 @@
 %}
 
 <section
-  class="collection-banner{% if banner_image == blank %} collection-banner--without-image{% endif %}"
+  class="collection-banner{% if banner_image == blank and section.settings.use_theme_banner == false %} collection-banner--without-image{% endif %}"
   style="
     --collection-banner-height: {{ section.settings.height }}px;
     --collection-banner-mobile-height: {{ section.settings.mobile_height }}px;
@@ -25,7 +26,20 @@
     --collection-banner-text-color: {{ section.settings.text_color }};
   "
 >
-  {% if banner_image != blank %}
+  {% if section.settings.use_theme_banner %}
+    <div class="collection-banner__media" aria-hidden="true">
+      <img
+        class="collection-banner__image collection-banner__image--theme"
+        src="{{ 'abayas-collection-banner.jpg' | asset_url }}"
+        width="3840"
+        height="1040"
+        loading="{{ image_loading }}"
+        fetchpriority="{{ image_fetchpriority }}"
+        alt=""
+      >
+    </div>
+    <div class="collection-banner__overlay"></div>
+  {% elsif banner_image != blank %}
     <div class="collection-banner__media" aria-hidden="true">
       {{
         banner_image
@@ -78,6 +92,11 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  /* Keeps the hanging abaya in view when narrow screens crop the sides. */
+  .collection-banner__image--theme {
+    object-position: 62% center;
   }
 
   .collection-banner__overlay {
@@ -138,6 +157,12 @@
     "templates": ["collection"]
   },
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "use_theme_banner",
+      "label": "t:settings.use_theme_banner",
+      "default": false
+    },
     {
       "type": "checkbox",
       "id": "show_description",

@@ -222,8 +222,21 @@
             assign slideshow_attributes = slideshow_attributes | append: ' disabled="true"'
           endif
         %}
+        {% liquid
+          assign dot_controls = ''
+          if settings.product_card_style == 'boxed' and settings.product_card_carousel and settings.product_card_autoplay > 0 and visible_slide_count > 1
+            assign slideshow_attributes = slideshow_attributes | append: ' autoplay="' | append: settings.product_card_autoplay | append: '"'
+          endif
+          if settings.product_card_style == 'boxed' and settings.product_card_carousel and visible_slide_count > 1
+            assign dot_count = visible_slide_count | at_most: max_visible_slide_count
+            capture dot_controls
+              render 'slideshow-controls', style: 'dots', item_count: dot_count, controls_on_media: true, arrows_on_media: true
+            endcapture
+          endif
+        %}
         {% render 'slideshow',
           ref: 'slideshow',
+          controls: dot_controls,
           initial_slide: 0,
           slides: slides,
           slide_count: media_list_to_show.size,

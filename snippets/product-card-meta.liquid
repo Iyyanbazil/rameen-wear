@@ -1,0 +1,76 @@
+{%- doc -%}
+  Outputs one piece of information derived from a product title written as
+  "Colour--Name (4 piece)". Titles without those markers are returned unchanged.
+  Without "--" or a colour option, the colour is the first colour word in the title,
+  such as "Mocha Brown" or "Deep Blue".
+
+  @param {object} product - The product object
+  @param {string} part - 'title', 'colour' or 'pieces'
+
+  @example
+  {% render 'product-card-meta', product: product, part: 'colour' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign name = product.title
+  assign colour = ''
+  assign pieces = ''
+
+  assign segments = name | split: '--'
+  if segments.size > 1
+    assign colour = segments.first | strip
+    assign name = segments.last | strip
+  endif
+
+  assign lower_name = name | downcase
+  if lower_name contains 'piece)'
+    assign suffix = lower_name | split: '(' | last
+    assign pieces = suffix | split: 'piece' | first | replace: '-', '' | strip
+    assign suffix_length = suffix.size | plus: 1
+    assign name_length = name.size | minus: suffix_length
+    assign name = name | slice: 0, name_length | strip
+  endif
+
+  if colour == ''
+    for option in product.options_with_values
+      assign option_name = option.name | downcase
+      if option_name == 'color' or option_name == 'colour'
+        assign colour = option.selected_value
+      endif
+    endfor
+  endif
+
+  if colour == ''
+    assign colour_words = ',black,white,ivory,silver,grey,gray,blue,navy,red,maroon,pink,purple,plum,green,olive,teal,brown,beige,sand,mocha,petrol,'
+    assign shade_words = ',classic,deep,light,dark,dusty,'
+    assign shade = ''
+    assign words = product.title | split: ' '
+    for word in words
+      assign plain = word | remove: '.' | remove: ',' | remove: '(' | remove: ')' | downcase
+      assign key = ',' | append: plain | append: ','
+      assign label = plain | capitalize
+      if colour_words contains key
+        if colour == ''
+          assign colour = shade | append: label
+        else
+          assign colour = colour | append: ' ' | append: label
+        endif
+      elsif colour != ''
+        break
+      elsif shade_words contains key
+        assign shade = label | append: ' '
+      else
+        assign shade = ''
+      endif
+    endfor
+  endif
+
+  case part
+    when 'title'
+      echo name
+    when 'colour'
+      echo colour
+    when 'pieces'
+      echo pieces
+  endcase
+-%}

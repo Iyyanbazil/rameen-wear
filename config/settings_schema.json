@@ -1855,6 +1855,39 @@
     "name": "t:names.product_cards",
     "settings": [
       {
+        "type": "select",
+        "id": "product_card_style",
+        "label": "t:settings.product_card_style",
+        "options": [
+          {
+            "value": "standard",
+            "label": "t:options.default"
+          },
+          {
+            "value": "boxed",
+            "label": "t:options.boxed"
+          }
+        ],
+        "default": "standard"
+      },
+      {
+        "type": "range",
+        "id": "product_card_autoplay",
+        "label": "t:settings.product_card_autoplay",
+        "info": "t:info.product_card_autoplay",
+        "min": 0,
+        "max": 10,
+        "step": 1,
+        "unit": "s",
+        "default": 5
+      },
+      {
+        "type": "checkbox",
+        "id": "product_card_wishlist",
+        "label": "t:settings.product_card_wishlist",
+        "default": true
+      },
+      {
         "type": "checkbox",
         "id": "quick_add",
         "label": "t:settings.quick_add",

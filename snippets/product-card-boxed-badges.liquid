@@ -1,0 +1,65 @@
+{%- doc -%}
+  Image overlays for the boxed product card: discount, set size and wishlist.
+
+  @param {object} product - The product object
+
+  @example
+  {% render 'product-card-boxed-badges', product: product %}
+{%- enddoc -%}
+
+{%- liquid
+  capture pieces
+    render 'product-card-meta', product: product, part: 'pieces'
+  endcapture
+  assign pieces = pieces | strip
+
+  assign discount = 0
+  if product.compare_at_price > product.price
+    assign discount = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round
+  endif
+-%}
+
+<div class="card-badges">
+  {% if product.available == false %}
+    <span class="card-badges__badge card-badges__badge--strong">{{ 'content.product_badge_sold_out' | t }}</span>
+  {% elsif discount > 0 %}
+    <span class="card-badges__badge card-badges__badge--strong">&minus;{{ discount }}%</span>
+  {% endif %}
+  {% if pieces != '' %}
+    <span class="card-badges__badge">{{ 'content.piece_set' | t: number: pieces }}</span>
+  {% endif %}
+</div>
+
+{% if settings.product_card_wishlist %}
+  <script
+    src="{{ 'wishlist-button.js' | asset_url }}"
+    type="module"
+    fetchpriority="low"
+  ></script>
+  <wishlist-button-component
+    class="card-wishlist"
+    data-product-handle="{{ product.handle }}"
+  >
+    <button
+      type="button"
+      class="card-wishlist__button button-unstyled"
+      aria-pressed="false"
+      aria-label="{{ 'accessibility.wishlist_toggle' | t: title: product.title | escape }}"
+      ref="button"
+      on:click="/toggle"
+    >
+      <svg
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M12 20s-8-4.9-8-10.6C4 6.7 6 5 8.3 5c1.6 0 3 .9 3.7 2.2C12.7 5.9 14.1 5 15.7 5 18 5 20 6.7 20 9.4 20 15.1 12 20 12 20Z" />
+      </svg>
+    </button>
+  </wishlist-button-component>
+{% endif %}

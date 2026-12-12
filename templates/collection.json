@@ -15,7 +15,8 @@
         "height": 520,
         "mobile_height": 340,
         "text_color": "#ffffff",
-        "overlay_opacity": 35
+        "overlay_opacity": 15,
+        "use_theme_banner": true
       }
     },
     "round_collections": {
@@ -230,7 +231,7 @@
                 "text_color": "",
                 "show_buy_now": true,
                 "buy_now_label": "Buy now",
-                "buy_now_background": "#e45847",
+                "buy_now_background": "#c9584c",
                 "buy_now_text_color": "#ffffff",
                 "show_pickup_availability": false,
                 "show_physical_stores": false,
@@ -566,3 +567,4 @@
     "related_products"
   ]
 }
+

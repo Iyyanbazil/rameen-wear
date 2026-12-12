@@ -311,6 +311,19 @@
         "padding-block-end": 0
       }
     },
+    "brand_banner": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div style=\"background: #241f19; overflow: hidden;\"><div style=\"position: relative; max-width: 1180px; margin: calc(min(100%, 1180px) * -0.04) auto 0;\"><video width=\"1280\" height=\"606\" autoplay loop muted playsinline preload=\"metadata\" aria-hidden=\"true\" style=\"display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);\"><source src=\"{{ 'brand-banner.mp4' | asset_url }}\" type=\"video/mp4\"></video><p class=\"visually-hidden\">Modest essentials. Grace in every layer. Flowing abayas in soft, earthy tones, made to feel easy from morning to night.</p><a href=\"{{ routes.all_products_collection_url }}\" aria-label=\"Explore the collection\" style=\"position: absolute; left: 6.2%; top: 64.3%; width: 18.7%; height: 9.2%;\"></a><a href=\"{{ routes.all_products_collection_url }}\" aria-label=\"Shop the sale\" style=\"position: absolute; left: 25.9%; top: 64.3%; width: 11.4%; height: 9.2%;\"></a></div></div>",
+        "background_color": "",
+        "overlap_header": false,
+        "enable_banner_overlay": false,
+        "banner_button_label": "",
+        "section_width": "full-width",
+        "padding-block-start": 0,
+        "padding-block-end": 0
+      }
+    },
     "product_list_8kR3Hb": {
       "type": "product-list",
       "blocks": {
@@ -603,7 +616,7 @@
                 "text_color": "",
                 "show_buy_now": true,
                 "buy_now_label": "Buy now",
-                "buy_now_background": "#e45847",
+                "buy_now_background": "#c9584c",
                 "buy_now_text_color": "#ffffff",
                 "show_pickup_availability": false,
                 "show_physical_stores": false,
@@ -677,6 +690,11 @@
       "name": "t:names.product_list",
       "settings": {
         "collection": "all",
+        "show_collection_tabs": true,
+        "show_all_tab": true,
+        "tab_collections": [],
+        "hidden_collections": [],
+        "tabs_auto_load": true,
         "layout_type": "grid",
         "carousel_on_mobile": false,
         "max_products": 16,
@@ -701,6 +719,7 @@
     "marquee_9AMajF",
     "collection_list_FFV7jq",
     "featured_product_pW7dEU",
+    "brand_banner",
     "product_list_8kR3Hb"
   ]
 }

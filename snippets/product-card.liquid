@@ -7,6 +7,7 @@
   @param {object} children - The children of the product card
   @param {object} [block] - The block object
   @param {number} [product_card_gap] - The gap between the product card children (overrides block settings)
+  @param {boolean} [allow_boxed] - Lets the theme's boxed card style apply to this card
   @param {string} [product_view_context] - The context in which the product card is being rendered. Used for standard events.
 {%- enddoc -%}
 
@@ -49,6 +50,11 @@
     endif
   endif
 
+  assign boxed = false
+  if allow_boxed and settings.product_card_style == 'boxed' and product.id != blank
+    assign boxed = true
+  endif
+
   assign onboarding = false
   if product.id == blank
     assign onboarding = true
@@ -60,7 +66,7 @@
 %}
 
 <product-card
-  class="product-card size-style"
+  class="product-card size-style{% if boxed %} product-card--boxed{% endif %}"
   style="{% render 'size-style', settings: block_settings %} --product-card-price-decoration-color: {{ settings.color_palette.color1 }};"
   data-product-id="{{ product.id }}"
   id="product-card-{{ block.id }}"
@@ -113,7 +119,13 @@
     "
   >
     {{ children }}
+    {% if boxed %}
+      {% render 'product-card-boxed-details', product: product %}
+    {% endif %}
   </div>
 </product-card>
 
 {% render 'product-card-styles' %}
+{% if boxed %}
+  {% render 'product-card-boxed-styles' %}
+{% endif %}

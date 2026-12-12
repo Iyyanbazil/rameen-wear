@@ -1,0 +1,35 @@
+{%- doc -%}
+  Home / Collections / collection / product trail for the boxed product page.
+
+  @param {object} product - The product object
+
+  @example
+  {% render 'product-breadcrumbs', product: product %}
+{%- enddoc -%}
+
+{%- liquid
+  assign crumb = collection
+  if crumb == blank or crumb.handle == 'all' or crumb.handle == 'frontpage'
+    assign crumb = blank
+    for entry in product.collections
+      if entry.handle != 'all' and entry.handle != 'frontpage'
+        assign crumb = entry
+        break
+      endif
+    endfor
+  endif
+  capture name
+    render 'product-card-meta', product: product, part: 'title'
+  endcapture
+-%}
+
+<nav class="product-breadcrumbs" aria-label="{{ 'accessibility.breadcrumb' | t | escape }}">
+  <ol class="list-unstyled">
+    <li><a href="{{ routes.root_url }}">{{ 'content.breadcrumb_home' | t }}</a></li>
+    <li><a href="{{ routes.collections_url }}">{{ 'content.breadcrumb_collections' | t }}</a></li>
+    {% if crumb != blank %}
+      <li><a href="{{ crumb.url }}">{{ crumb.title | escape }}</a></li>
+    {% endif %}
+    <li aria-current="page">{{ name | strip | escape }}</li>
+  </ol>
+</nav>

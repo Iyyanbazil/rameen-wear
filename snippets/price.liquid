@@ -60,12 +60,38 @@
     assign use_currency = true
   endif
 
+  assign boxed_page = false
+  if section.settings.page_style == 'boxed'
+    assign boxed_page = true
+  endif
+
+  assign short_money = boxed_page
+  if settings.product_card_style == 'boxed' and product.handle != product_resource.handle
+    assign short_money = true
+  endif
+
+  assign boxed_prices = boxed_page
+  if settings.product_card_style == 'boxed'
+    assign boxed_prices = true
+  endif
+
+  assign save_amount = ''
+  if show_compare_price and boxed_prices
+    assign saving = compare_at_price | minus: price
+    assign save_amount = saving | money_without_trailing_zeros
+  endif
+
   # Format all prices
   if use_currency
     assign price = price | money_with_currency
     assign compare_at_price = compare_at_price | money_with_currency
     assign price_min = price_min | money_with_currency
     assign price_max = price_max | money_with_currency
+  elsif short_money
+    assign price = price | money_without_trailing_zeros
+    assign compare_at_price = compare_at_price | money_without_trailing_zeros
+    assign price_min = price_min | money_without_trailing_zeros
+    assign price_max = price_max | money_without_trailing_zeros
   else
     assign price = price | money
     assign compare_at_price = compare_at_price | money
@@ -107,6 +133,15 @@
         <span class="price-item__group price">
           <span class="visually-hidden">{{ 'content.price_sale' | t }}&nbsp;</span>
           <bdi>{{ price | default: '&nbsp;' }}</bdi>
+        </span>
+      {% endif %}
+      {% if save_amount != '' %}
+        <span class="price-save">
+          {%- if boxed_page -%}
+            {{ 'content.you_save_amount' | t: amount: save_amount }}
+          {%- else -%}
+            {{ 'content.save_amount' | t: amount: save_amount }}
+          {%- endif -%}
         </span>
       {% endif %}
     {% else %}

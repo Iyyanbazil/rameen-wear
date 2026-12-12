@@ -73,7 +73,7 @@
         {%- endif -%}
         <div
           class="product-form-buttons spacing-style{% if block_settings.stacking %} product-form-buttons--stacked{% endif %}{% if block_settings.quantity_position == 'top' %} product-form-buttons--quantity-top{% endif %}"
-          style="{% render 'spacing-style', settings: block_settings %}"
+          style="{% render 'spacing-style', settings: block_settings %} --buy-now-background: {{ block_settings.buy_now_background }}; --buy-now-color: {{ block_settings.buy_now_text_color }};"
           ref="productFormButtons"
         >
           {%- unless block_settings.gift_card_form and product.gift_card? -%}

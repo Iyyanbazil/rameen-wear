@@ -1,0 +1,85 @@
+{% doc %}
+  Four short product highlights.
+
+  A product's `custom.features` metafield (list of "Title|Text") replaces the
+  block's highlights. Without it, the block's highlights show only on products
+  whose title contains the "Show on titles containing" text.
+
+  @example
+  {% content_for 'block', type: 'product-feature-tiles', id: 'features' %}
+{% enddoc %}
+
+{% liquid
+  assign custom_features = closest.product.metafields.custom.features.value
+  assign title_match = block.settings.title_contains | downcase
+  assign product_title = closest.product.title | downcase
+  assign use_defaults = false
+  if title_match == blank or product_title contains title_match
+    assign use_defaults = true
+  endif
+%}
+
+{% if custom_features != blank or use_defaults %}
+  <ul class="product-features list-unstyled" role="list" {{ block.shopify_attributes }}>
+    {% for index in (1..4) %}
+      {% liquid
+        if custom_features != blank
+          assign slot = index | minus: 1
+          assign parts = custom_features[slot] | split: '|'
+          assign feature_title = parts[0]
+          assign feature_text = parts[1]
+        else
+          assign title_id = 'title_' | append: index
+          assign text_id = 'text_' | append: index
+          assign feature_title = block.settings[title_id]
+          assign feature_text = block.settings[text_id]
+        endif
+        if feature_title == blank
+          continue
+        endif
+      %}
+      <li class="product-features__item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          {% case index %}
+            {% when 1 %}
+              <path d="M12 19s-7-4.3-7-9.3c0-2.4 1.8-3.9 3.8-3.9 1.4 0 2.6.8 3.2 1.9.6-1.1 1.8-1.9 3.2-1.9 2 0 3.8 1.5 3.8 3.9 0 5-7 9.3-7 9.3Z" />
+            {% when 2 %}
+              <path d="M4 8c2.7-2 5.3 2 8 0s5.3-2 8 0M4 12.5c2.7-2 5.3 2 8 0s5.3-2 8 0M4 17c2.7-2 5.3 2 8 0s5.3-2 8 0" />
+            {% when 3 %}
+              <path d="M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4" />
+            {% else %}
+              <path d="M9 4 4.5 6.5 6 10l2-.8V20h8V9.2l2 .8 1.5-3.5L15 4c-.6 1.2-1.7 2-3 2s-2.4-.8-3-2Z" />
+          {% endcase %}
+        </svg>
+        <span>
+          <strong>{{ feature_title | escape }}</strong>
+          <span>{{ feature_text | escape }}</span>
+        </span>
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}
+
+{% schema %}
+{
+  "name": "t:names.product_feature_tiles",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "title_contains", "label": "t:settings.title_contains" },
+    { "type": "text", "id": "title_1", "label": "t:settings.heading", "default": "Butterfly sleeves" },
+    { "type": "text", "id": "text_1", "label": "t:settings.text", "default": "Elasticated cuffs" },
+    { "type": "text", "id": "title_2", "label": "t:settings.heading", "default": "Matte-finish fabric" },
+    { "type": "text", "id": "text_2", "label": "t:settings.text", "default": "Smooth, flowing drape" },
+    { "type": "text", "id": "title_3", "label": "t:settings.heading", "default": "Full length" },
+    { "type": "text", "id": "text_3", "label": "t:settings.text", "default": "Maxi-style abaya" },
+    { "type": "text", "id": "title_4", "label": "t:settings.heading", "default": "Relaxed fit" },
+    { "type": "text", "id": "text_4", "label": "t:settings.text", "default": "Loose and modest" }
+  ],
+  "presets": [
+    {
+      "name": "t:names.product_feature_tiles",
+      "category": "t:categories.product"
+    }
+  ]
+}
+{% endschema %}

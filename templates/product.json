@@ -17,7 +17,7 @@
           "static": true,
           "settings": {
             "media_presentation": "carousel",
-            "show_upcoming_media": true,
+            "show_upcoming_media": false,
             "media_columns": "two",
             "image_gap": 0,
             "large_first_image": true,
@@ -25,12 +25,12 @@
             "slideshow_controls_style": "thumbnails",
             "slideshow_mobile_controls_style": "dots",
             "thumbnail_position": "left",
-            "thumbnail_width": 48,
-            "thumbnail_radius": 0,
-            "aspect_ratio": "adapt",
-            "constrain_to_viewport": true,
-            "carousel_media_size": "small",
-            "media_fit": "contain",
+            "thumbnail_width": 72,
+            "thumbnail_radius": 12,
+            "aspect_ratio": "0.8",
+            "constrain_to_viewport": false,
+            "carousel_media_size": "large",
+            "media_fit": "cover",
             "media_radius": 0,
             "extend_media": false,
             "zoom": true,
@@ -53,8 +53,8 @@
             "custom_width_mobile": 100,
             "height": "fit",
             "details_position": "flex-start",
-            "gap": 24,
-            "sticky_details_desktop": false,
+            "gap": 16,
+            "sticky_details_desktop": true,
             "background_media": "none",
             "background_color": "",
             "video_position": "cover",
@@ -70,190 +70,6 @@
             "padding-inline-end": 0
           },
           "blocks": {
-            "group": {
-              "type": "group",
-              "name": "t:names.header",
-              "settings": {
-                "content_direction": "column",
-                "vertical_on_mobile": true,
-                "horizontal_alignment": "flex-start",
-                "vertical_alignment": "center",
-                "align_baseline": false,
-                "horizontal_alignment_flex_direction_column": "flex-start",
-                "vertical_alignment_flex_direction_column": "center",
-                "gap": 12,
-                "width": "fill",
-                "custom_width": 100,
-                "width_mobile": "fill",
-                "custom_width_mobile": 100,
-                "height": "fit",
-                "custom_height": 100,
-                "background_media": "none",
-                "background_color": "",
-                "video_position": "cover",
-                "background_image_position": "cover",
-                "toggle_overlay": false,
-                "overlay_color": "#00000026",
-                "overlay_style": "solid",
-                "gradient_direction": "to top",
-                "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
-                "border_color": "",
-                "border_radius": 0,
-                "link": "",
-                "open_in_new_tab": false,
-                "placeholder": "",
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
-              },
-              "blocks": {
-                "text_nXdFcd": {
-                  "type": "text",
-                  "name": "t:names.title",
-                  "settings": {
-                    "text": "<h5><strong>{{ closest.product.title }}</strong></h5>",
-                    "width": "fit-content",
-                    "max_width": "normal",
-                    "alignment": "left",
-                    "type_preset": "h4",
-                    "font": "var(--font-body--family)",
-                    "font_size": "1rem",
-                    "line_height": "normal",
-                    "letter_spacing": "normal",
-                    "case": "none",
-                    "wrap": "pretty",
-                    "text_color": "",
-                    "background": false,
-                    "background_color": "#00000026",
-                    "corner_radius": 0,
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {}
-                },
-                "group_8B3NLh": {
-                  "type": "group",
-                  "name": "t:names.group",
-                  "settings": {
-                    "content_direction": "column",
-                    "vertical_on_mobile": true,
-                    "horizontal_alignment": "flex-start",
-                    "vertical_alignment": "center",
-                    "align_baseline": false,
-                    "horizontal_alignment_flex_direction_column": "flex-start",
-                    "vertical_alignment_flex_direction_column": "center",
-                    "gap": 6,
-                    "width": "fill",
-                    "custom_width": 100,
-                    "width_mobile": "fill",
-                    "custom_width_mobile": 100,
-                    "height": "fit",
-                    "custom_height": 100,
-                    "background_media": "none",
-                    "background_color": "",
-                    "video_position": "cover",
-                    "background_image_position": "cover",
-                    "toggle_overlay": false,
-                    "overlay_color": "#00000026",
-                    "overlay_style": "solid",
-                    "gradient_direction": "to top",
-                    "border": "none",
-                    "border_width": 1,
-                    "border_opacity": 100,
-                    "border_color": "",
-                    "border_radius": 0,
-                    "link": "",
-                    "open_in_new_tab": false,
-                    "placeholder": "",
-                    "padding-block-start": 0,
-                    "padding-block-end": 0,
-                    "padding-inline-start": 0,
-                    "padding-inline-end": 0
-                  },
-                  "blocks": {
-                    "price_97GqNF": {
-                      "type": "price",
-                      "settings": {
-                        "show_sale_price_first": false,
-                        "show_installments": true,
-                        "show_tax_info": true,
-                        "type_preset": "h4",
-                        "width": "100%",
-                        "alignment": "left",
-                        "font": "var(--font-body--family)",
-                        "font_size": "1rem",
-                        "line_height": "normal",
-                        "letter_spacing": "normal",
-                        "case": "none",
-                        "text_color": "{{ settings.color_palette.foreground }}",
-                        "sale_price_color": "#b8232b",
-                        "padding-block-start": 0,
-                        "padding-block-end": 0,
-                        "padding-inline-start": 0,
-                        "padding-inline-end": 0
-                      },
-                      "blocks": {}
-                    },
-                    "review_QhdEwM": {
-                      "type": "review",
-                      "settings": {
-                        "stars_style": "shaded",
-                        "show_number": true,
-                        "text_color": "#b8232b",
-                        "type_preset": "paragraph",
-                        "width": "100%",
-                        "alignment": "left"
-                      },
-                      "blocks": {}
-                    }
-                  },
-                  "block_order": [
-                    "review_QhdEwM",
-                    "price_97GqNF"
-                  ]
-                },
-                "product_offer": {
-                  "type": "text",
-                  "name": "Offer",
-                  "settings": {
-                    "text": "",
-                    "width": "100%",
-                    "max_width": "none",
-                    "type_preset": "h5",
-                    "text_color": "#a42f28"
-                  }
-                },
-                "product_colors": {
-                  "type": "product-color-options",
-                  "settings": {
-                    "heading": "Color",
-                    "product_1": "sand-beige-noura-tie-cuff-batwing-abaya-4-piece",
-                    "label_1": "Sand Beige",
-                    "color_1": "#ba9b80",
-                    "product_2": "plum-purple-noura-tie-cuff-batwing-abaya-4-piece",
-                    "label_2": "Plum Purple",
-                    "color_2": "#683b6b",
-                    "product_3": "black-noura-tie-cuff-batwing-abaya-4-piece",
-                    "label_3": "Black",
-                    "color_3": "#252324",
-                    "product_4": "silver-grey-noura-tie-cuff-batwing-abaya-4-piece",
-                    "label_4": "Silver Grey",
-                    "color_4": "#a8a6aa"
-                  }
-                }
-              },
-              "block_order": [
-                "text_nXdFcd",
-                "group_8B3NLh",
-                "product_offer",
-                "product_colors"
-              ]
-            },
             "variant_picker": {
               "type": "variant-picker",
               "settings": {
@@ -279,15 +95,15 @@
             "buy_buttons": {
               "type": "buy-buttons",
               "settings": {
-                "stacking": true,
-                "quantity_position": "top",
+                "stacking": false,
+                "quantity_position": "default",
                 "text_color": "",
                 "show_buy_now": true,
                 "buy_now_label": "Buy now",
-                "buy_now_background": "#e45847",
+                "buy_now_background": "#c9584c",
                 "buy_now_text_color": "#ffffff",
                 "show_pickup_availability": false,
-                "show_physical_stores": true,
+                "show_physical_stores": false,
                 "gift_card_form": true,
                 "recipient_button_style": "custom",
                 "recipient_button_background": "{{ settings.color_palette.background }}",
@@ -326,8 +142,8 @@
                   "type": "add-to-cart",
                   "static": true,
                   "settings": {
-                    "style_class": "button-custom",
-                    "text_case": "uppercase",
+                    "style_class": "button-secondary",
+                    "text_case": "default",
                     "custom_button_background": "#c61d25",
                     "custom_button_text": "#ffffff",
                     "custom_button_border": "#c61d25"
@@ -372,35 +188,16 @@
                     "open_by_default": true
                   },
                   "blocks": {
-                    "text": {
-                      "type": "product-description",
-                      "name": "t:names.product_description",
+                    "specs": {
+                      "type": "product-spec-list",
                       "settings": {
-                        "text": "{{ closest.product.description }}",
-                        "width": "100%",
-                        "max_width": "normal",
-                        "alignment": "left",
-                        "type_preset": "rte",
-                        "font": "var(--font-body--family)",
-                        "font_size": "1rem",
-                        "line_height": "normal",
-                        "letter_spacing": "normal",
-                        "case": "none",
-                        "wrap": "pretty",
-                        "text_color": "",
-                        "background": false,
-                        "background_color": "#00000026",
-                        "corner_radius": 0,
-                        "padding-block-start": 0,
-                        "padding-block-end": 0,
-                        "padding-inline-start": 0,
-                        "padding-inline-end": 0
+                        "source": "description"
                       },
                       "blocks": {}
                     }
                   },
                   "block_order": [
-                    "text"
+                    "specs"
                   ]
                 },
                 "care_instructions": {
@@ -408,14 +205,38 @@
                   "settings": {
                     "heading": "Care instructions",
                     "open_by_default": false
-                  }
+                  },
+                  "blocks": {
+                    "care": {
+                      "type": "product-spec-list",
+                      "settings": {
+                        "source": "care"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "care"
+                  ]
                 },
                 "materials": {
                   "type": "_accordion-row",
                   "settings": {
-                    "heading": "Materials",
-                    "open_by_default": true
-                  }
+                    "heading": "Product information",
+                    "open_by_default": false
+                  },
+                  "blocks": {
+                    "info": {
+                      "type": "product-spec-list",
+                      "settings": {
+                        "source": "information"
+                      },
+                      "blocks": {}
+                    }
+                  },
+                  "block_order": [
+                    "info"
+                  ]
                 }
               },
               "block_order": [
@@ -442,29 +263,61 @@
                 "padding-inline-end": 0
               },
               "blocks": {}
+            },
+            "boxed_header": {
+              "type": "product-boxed-header",
+              "settings": {
+                "summary": "Women · Modest wear"
+              },
+              "blocks": {
+                "summary-price": {
+                  "type": "price",
+                  "static": true,
+                  "settings": {
+                    "show_sale_price_first": true,
+                    "show_installments": false,
+                    "show_tax_info": false,
+                    "type_preset": "custom",
+                    "width": "100%",
+                    "alignment": "left"
+                  },
+                  "blocks": {}
+                }
+              }
+            },
+            "feature_tiles": {
+              "type": "product-feature-tiles",
+              "settings": {
+                "title_contains": "Noura",
+                "title_1": "Batwing sleeves",
+                "text_1": "Tie-cuff wrists"
+              },
+              "blocks": {}
             }
           },
           "block_order": [
-            "group",
+            "boxed_header",
             "variant_picker",
             "divider",
-            "product_information_accordion",
             "buy_buttons",
+            "feature_tiles",
+            "product_information_accordion",
             "disclosures_6A79tk"
           ]
         }
       },
       "settings": {
         "content_width": "content-center-aligned",
-        "max_width": 1440,
+        "max_width": 1200,
         "desktop_media_position": "left",
         "equal_columns": true,
         "limit_details_width": false,
         "gap": 48,
         "enable_sticky_add_to_cart": true,
-        "background_color": "#fcf3ec",
-        "padding-block-start": 32,
-        "padding-block-end": 16
+        "background_color": "#fbf6f3",
+        "padding-block-start": 20,
+        "padding-block-end": 32,
+        "page_style": "boxed"
       }
     },
     "product-recommendations": {
@@ -475,12 +328,12 @@
           "name": "t:names.header",
           "settings": {
             "text": "<h3>Related products</h3>",
-            "width": "fit-content",
+            "width": "100%",
             "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "h4",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
+            "alignment": "center",
+            "type_preset": "h3",
+            "font": "var(--font-heading--family)",
+            "font_size": "",
             "line_height": "normal",
             "letter_spacing": "normal",
             "case": "none",
@@ -490,7 +343,7 @@
             "background_color": "#00000026",
             "corner_radius": 0,
             "padding-block-start": 0,
-            "padding-block-end": 13,
+            "padding-block-end": 0,
             "padding-inline-start": 0,
             "padding-inline-end": 0
           },
@@ -751,10 +604,21 @@
             "group",
             "buy_buttons"
           ]
+        },
+        "header_divider": {
+          "type": "ornamental-divider",
+          "name": "t:names.divider",
+          "settings": {
+            "color": "#c9584c",
+            "padding-block-start": 0,
+            "padding-block-end": 8
+          },
+          "blocks": {}
         }
       },
       "block_order": [
-        "header"
+        "header",
+        "header_divider"
       ],
       "settings": {
         "product": "{{ closest.product }}",
@@ -819,11 +683,26 @@
         "padding-block-start": 0,
         "padding-block-end": 0
       }
+    },
+    "colours_banner": {
+      "type": "custom-liquid",
+      "name": "Five colours banner",
+      "settings": {
+        "custom_liquid": "<div style=\"background: #f3e9e2;\"><a href=\"{{ collections['4-piece'].url | default: routes.all_products_collection_url }}\" style=\"display: block; max-width: 1200px; margin-inline: auto;\"><img src=\"{{ 'five-colours-banner.gif' | asset_url }}\" width=\"1200\" height=\"413\" loading=\"lazy\" alt=\"One design. Five shades. Noura Batwing, Rs. 3,500, was Rs. 4,000. Choose your colour.\" style=\"display: block; width: 100%; height: auto;\"></a></div>",
+        "background_color": "",
+        "overlap_header": false,
+        "enable_banner_overlay": false,
+        "banner_button_label": "",
+        "section_width": "full-width",
+        "padding-block-start": 32,
+        "padding-block-end": 0
+      }
     }
   },
   "order": [
     "main",
-    "product-recommendations",
-    "1796223381f92f6e89"
+    "colours_banner",
+    "1796223381f92f6e89",
+    "product-recommendations"
   ]
 }
