@@ -1,6 +1,5 @@
 {%- doc -%}
-  Red left and right stage curtains that cover the page while it loads, then part to the sides
-  on wider screens or fall away on phones.
+  Red left and right stage curtains that cover the page while it loads, then draw open to the sides.
   Render once with part: 'head' inside <head> (critical CSS and the early skip check, so the
   page never flashes before the curtains), and once with part: 'body' as the first thing in <body>.
 
@@ -111,30 +110,6 @@
 
       .site-curtain.is-open .site-curtain__brand {
         opacity: 0;
-      }
-
-      /* Phones: the two halves drop, one just after the other. */
-      @media screen and (max-width: 749px) {
-        .site-curtain__panel {
-          transition-timing-function: cubic-bezier(0.55, 0, 0.85, 0.35);
-        }
-
-        .site-curtain__panel--left {
-          transform-origin: left top;
-        }
-
-        .site-curtain__panel--right {
-          transform-origin: right top;
-          transition-delay: 0.15s;
-        }
-
-        .site-curtain.is-open .site-curtain__panel--left {
-          transform: translateY(125%) rotate(-7deg);
-        }
-
-        .site-curtain.is-open .site-curtain__panel--right {
-          transform: translateY(125%) rotate(7deg);
-        }
       }
 
       @keyframes site-curtain-fade {

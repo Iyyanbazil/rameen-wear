@@ -422,9 +422,17 @@
       margin-block-end: 10px;
     }
 
-    .product-card--boxed .product-card__eyebrow,
-    .product-card--boxed .product-card__content :is(.product-card__review-empty, .shopify-app-block) {
+    .product-card--boxed .product-card__eyebrow {
       display: none;
+    }
+
+    /* The category line is hidden here, so the rating takes its row above the title. */
+    .product-card--boxed .product-card__content :is(.product-card__review-empty, .shopify-app-block) {
+      grid-area: 2 / 1 / 3 / -1;
+      justify-self: start;
+      margin: 0 0 2px;
+      padding-inline: 6px;
+      font-size: 0.6875rem;
     }
 
     .product-card--boxed .product-card__content a[ref='productTitleLink'] > * {

@@ -18,7 +18,7 @@
   {% if product.available == false %}
     <span class="card-badges__badge card-badges__badge--strong">{{ 'content.product_badge_sold_out' | t }}</span>
   {% elsif discount > 0 %}
-    <span class="card-badges__badge card-badges__badge--ribbon">&minus;{{ discount }}%</span>
+    <span class="card-badges__badge card-badges__badge--ribbon">{{ discount }}%</span>
   {% endif %}
 </div>
 
