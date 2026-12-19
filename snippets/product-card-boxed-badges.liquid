@@ -1,5 +1,5 @@
 {%- doc -%}
-  Image overlays for the boxed product card: discount, set size and wishlist.
+  Image overlays for the boxed product card: discount ribbon, sold-out and wishlist.
 
   @param {object} product - The product object
 
@@ -8,11 +8,6 @@
 {%- enddoc -%}
 
 {%- liquid
-  capture pieces
-    render 'product-card-meta', product: product, part: 'pieces'
-  endcapture
-  assign pieces = pieces | strip
-
   assign discount = 0
   if product.compare_at_price > product.price
     assign discount = product.compare_at_price | minus: product.price | times: 100.0 | divided_by: product.compare_at_price | round
@@ -23,10 +18,7 @@
   {% if product.available == false %}
     <span class="card-badges__badge card-badges__badge--strong">{{ 'content.product_badge_sold_out' | t }}</span>
   {% elsif discount > 0 %}
-    <span class="card-badges__badge card-badges__badge--strong">&minus;{{ discount }}%</span>
-  {% endif %}
-  {% if pieces != '' %}
-    <span class="card-badges__badge">{{ 'content.piece_set' | t: number: pieces }}</span>
+    <span class="card-badges__badge card-badges__badge--ribbon">&minus;{{ discount }}%</span>
   {% endif %}
 </div>
 

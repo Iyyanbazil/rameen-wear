@@ -151,6 +151,34 @@
     margin: 0;
   }
 
+  .product-card--boxed .product-card__colour-arc {
+    display: none;
+  }
+
+  /* The saving sits on the colour row when there is one. */
+  .product-card--boxed:has(.product-card__save) product-price .price-save {
+    display: none;
+  }
+
+  .product-card--boxed .product-card__colour-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .product-card--boxed .product-card__save {
+    flex-shrink: 0;
+    margin-inline-start: auto;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #f8ead9;
+    color: #7a4a1e;
+    font-size: 0.75rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
   .product-card--boxed .price-save {
     display: inline-block;
     padding: 3px 10px;
@@ -246,6 +274,51 @@
     color: var(--color-background);
   }
 
+  /* Discount ribbon: hangs from the top of the image, swallowtail end and a slow shine. */
+  .product-card--boxed .card-badges:has(.card-badges__badge--ribbon) {
+    top: 0;
+    inset-inline-start: 16px;
+  }
+
+  .product-card--boxed .card-badges__badge--ribbon {
+    position: relative;
+    display: grid;
+    place-items: start center;
+    overflow: hidden;
+    min-inline-size: 36px;
+    padding: 14px 4px 24px;
+    border-radius: 0;
+    background: #c9584c;
+    color: #fff;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 10px), 0 100%);
+  }
+
+  .product-card--boxed .card-badges__badge--ribbon::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 35%, rgb(255 255 255 / 55%) 50%, transparent 65%);
+    transform: translateY(-120%);
+    animation: card-ribbon-shine 3.2s ease-in-out infinite;
+  }
+
+  @keyframes card-ribbon-shine {
+    0%,
+    55% {
+      transform: translateY(-120%);
+    }
+
+    100% {
+      transform: translateY(120%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .product-card--boxed .card-badges__badge--ribbon::after {
+      animation: none;
+    }
+  }
+
   .product-card--boxed .card-wishlist {
     position: absolute;
     top: 10px;
@@ -334,6 +407,10 @@
     background: #fff;
   }
 
+  .product-card--boxed .custom-buy-now-button__short {
+    display: none;
+  }
+
   @container boxed-card (max-width: 299px) {
     .product-card--boxed.product-card--boxed .product-card__content {
       padding: 6px 6px 12px;
@@ -375,8 +452,28 @@
       padding: 10px 6px 0;
     }
 
+    /* Narrow cards say "Buy" instead of the full label. */
+    .product-card--boxed .custom-buy-now-button__full {
+      display: none;
+    }
+
+    .product-card--boxed .custom-buy-now-button__short {
+      display: inline;
+    }
+
+    /* Add to cart hugs its content; Buy now takes the rest of the row. */
+    .product-card--boxed.product-card--boxed .buy-buttons-block .add-to-cart-button {
+      gap: 2px;
+      padding-inline: 6px;
+    }
+
+    .product-card--boxed.product-card--boxed .buy-buttons-block .add-to-cart-icon {
+      flex-shrink: 0;
+      margin-inline-end: 0;
+    }
+
     .product-card--boxed.product-card--boxed .buy-buttons-block .product-form-buttons:has(.custom-buy-now-button) {
-      grid-template-columns: minmax(0, 1fr);
+      grid-template-columns: auto minmax(0, 1fr);
       gap: 6px;
     }
 
@@ -392,9 +489,66 @@
       inset-inline: 8px 46px;
     }
 
+    .product-card--boxed .card-badges:has(.card-badges__badge--ribbon) {
+      top: 0;
+      inset-inline-start: 10px;
+    }
+
     .product-card--boxed .card-badges__badge {
       padding: 4px 8px;
       font-size: 0.625rem;
+    }
+
+    .product-card--boxed .card-badges__badge--ribbon {
+      min-inline-size: 28px;
+      padding: 10px 2px 18px;
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 8px), 0 100%);
+    }
+
+    /* Smaller colour dot with the colour name beside it. */
+    .product-card--boxed .product-card__colour {
+      gap: 6px;
+      font-size: 0.75rem;
+    }
+
+    .product-card--boxed .product-card__save {
+      padding: 2px 7px;
+      font-size: 0.625rem;
+    }
+
+    /* Narrow cards: the dot is drawn by the arc graphic, with the name curved around its right edge. */
+    .product-card--boxed .product-card__colour:has(.product-card__colour-arc) {
+      margin-block-start: 2px;
+    }
+
+    /* The dot sits 9px below the middle of the arc graphic, so the saving drops to match it. */
+    .product-card--boxed .product-card__colour-arc ~ .product-card__save {
+      position: relative;
+      top: 9px;
+    }
+
+    .product-card--boxed .product-card__colour-arc {
+      display: block;
+      flex-shrink: 0;
+      margin-block: -4px -3px;
+      margin-inline-start: -8px;
+    }
+
+    .product-card--boxed .product-card__colour-dot,
+    .product-card--boxed .product-card__colour:has(.product-card__colour-arc) .product-card__colour-name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .product-card--boxed .product-card__colour-dot {
+      width: 16px;
+      height: 16px;
+      box-shadow: 0 0 0 1.5px var(--color-background), 0 0 0 3px var(--color-foreground);
+      margin-inline-start: 3px;
     }
 
     .product-card--boxed .card-wishlist {

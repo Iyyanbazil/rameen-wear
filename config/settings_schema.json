@@ -1129,6 +1129,32 @@
     ]
   },
   {
+    "name": "t:names.page_curtain",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "curtain_enabled",
+        "label": "t:settings.curtain_enabled",
+        "default": true
+      },
+      {
+        "type": "color",
+        "id": "curtain_color",
+        "label": "t:settings.curtain_color",
+        "default": "#9d1c2b",
+        "visible_if": "{{ settings.curtain_enabled == true }}"
+      },
+      {
+        "type": "checkbox",
+        "id": "curtain_once_per_session",
+        "label": "t:settings.curtain_once_per_session",
+        "info": "t:info.curtain_once_per_session",
+        "default": false,
+        "visible_if": "{{ settings.curtain_enabled == true }}"
+      }
+    ]
+  },
+  {
     "name": "t:names.animations",
     "settings": [
       {

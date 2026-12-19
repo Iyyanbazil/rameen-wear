@@ -1,5 +1,5 @@
 {%- doc -%}
-  Category line and single-colour line for the boxed product card. The card's
+  Category line and single-colour line (with the saving on its right) for the boxed product card. The card's
   grid places them, so their position in the markup does not matter.
 
   @param {object} product - The product object
@@ -63,6 +63,30 @@
         aria-hidden="true"
       ></span>
     {% endif %}
-    <span>{{ 'content.card_colour' | t }} <strong>{{ colour | escape }}</strong></span>
+    <strong class="product-card__colour-name">{{ colour | escape }}</strong>
+    {% if swatch_color != blank %}
+      {% comment %} Narrow cards: the name curves over the top of the dot. {% endcomment %}
+      <svg
+        class="product-card__colour-arc"
+        viewBox="0 0 56 44"
+        width="56"
+        height="44"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <defs>
+          <path id="colour-arc-{{ product.id }}" d="M12 31a16 16 0 0 1 32 0" />
+        </defs>
+        <circle cx="28" cy="31" r="7" fill="{{ swatch_color | escape }}" />
+        <circle cx="28" cy="31" r="9.2" fill="none" stroke="currentColor" stroke-width="1.3" />
+        <text font-size="7.5" font-weight="700" fill="currentColor" text-anchor="middle">
+          <textPath href="#colour-arc-{{ product.id }}" startOffset="50%">{{ colour | escape }}</textPath>
+        </text>
+      </svg>
+    {% endif %}
+    {% if product.compare_at_price > product.price %}
+      {% assign saving = product.compare_at_price | minus: product.price | money_without_trailing_zeros %}
+      <span class="product-card__save"><span class="product-card__save-label">{{ 'content.save_label' | t }}</span> {{ saving }}</span>
+    {% endif %}
   </p>
 {% endif %}

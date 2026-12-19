@@ -226,6 +226,7 @@
   },
   "info": {
     "product_card_autoplay": "Seconds per image. Set to 0 to turn off.",
+    "curtain_once_per_session": "Turn on to skip the curtains after the first page of a visit. Turn off to show them on every refresh and page change.",
     "collection_tabs": "Lets shoppers filter by collection. Always uses the grid layout.",
     "collections_to_show": "Tabs appear in this order. Leave empty to show every collection.",
     "actions_display_style": "Icons are always used on mobile",
@@ -259,6 +260,7 @@
     "show_physical_stores_help": "Also list locations marked as a physical storefront that have the product in stock, even when they don't offer pickup."
   },
   "names": {
+    "page_curtain": "Page curtain",
     "product_boxed_header": "Product summary",
     "product_feature_tiles": "Product highlights",
     "product_spec_list": "Product table",
@@ -761,12 +763,16 @@
   },
   "settings": {
     "use_theme_banner": "Use the same banner on every collection",
+    "product_hide_on_mobile": "Hide product on mobile",
     "product_page_style": "Page style",
     "summary_line": "Summary line",
     "title_contains": "Show on titles containing",
     "product_card_style": "Card style",
     "product_card_autoplay": "Boxed card image autoplay",
     "product_card_wishlist": "Wishlist heart on boxed cards",
+    "curtain_enabled": "Show curtains while the page loads",
+    "curtain_color": "Curtain colour",
+    "curtain_once_per_session": "Show only once per visit",
     "show_collection_tabs": "Show collection tabs",
     "show_all_tab": "Show \"All\" tab",
     "collections_to_show": "Collections to show",

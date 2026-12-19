@@ -1,0 +1,238 @@
+{%- doc -%}
+  Red left and right stage curtains that cover the page while it loads, then part to the sides
+  on wider screens or fall away on phones.
+  Render once with part: 'head' inside <head> (critical CSS and the early skip check, so the
+  page never flashes before the curtains), and once with part: 'body' as the first thing in <body>.
+
+  @param {string} part - 'head' or 'body'
+
+  @example
+  {% render 'page-curtain', part: 'head' %}
+  {% render 'page-curtain', part: 'body' %}
+{%- enddoc -%}
+
+{%- liquid
+  assign curtain_on = settings.curtain_enabled
+  if request.design_mode
+    assign curtain_on = false
+  endif
+-%}
+
+{%- if curtain_on -%}
+  {%- if part == 'head' -%}
+    {%- comment -%}
+      Inline on purpose: the curtains must be styled before first paint, which a late-loading stylesheet cannot guarantee.
+    {%- endcomment -%}
+    <style>
+      .site-curtain {
+        --curtain-color: {{ settings.curtain_color | default: '#9d1c2b' }};
+        --curtain-open-time: 1.4s;
+
+        position: fixed;
+        inset: 0;
+        z-index: 2147483000;
+        display: none;
+        overflow: hidden;
+      }
+
+      html.curtain-active {
+        overflow: hidden;
+      }
+
+      html.curtain-active .site-curtain,
+      .site-curtain.is-open {
+        display: block;
+      }
+
+      .site-curtain__panel {
+        position: absolute;
+        inset-block: 0;
+        width: 50.5%;
+        background:
+          repeating-linear-gradient(
+            90deg,
+            transparent 0,
+            rgb(255 255 255 / 9%) 14px,
+            transparent 28px,
+            rgb(0 0 0 / 30%) 42px,
+            transparent 56px
+          ),
+          var(--curtain-color);
+        box-shadow: 0 0 40px rgb(0 0 0 / 45%);
+        transition: transform var(--curtain-open-time) cubic-bezier(0.76, 0, 0.24, 1);
+      }
+
+      .site-curtain__panel--left {
+        inset-inline-start: 0;
+        transform-origin: left center;
+      }
+
+      .site-curtain__panel--right {
+        inset-inline-end: 0;
+        transform-origin: right center;
+      }
+
+      .site-curtain__brand {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        display: grid;
+        place-items: center;
+        transition: opacity 0.5s ease;
+      }
+
+      .site-curtain__logo-plate {
+        display: grid;
+        place-items: center;
+        padding: clamp(1rem, 3vw, 1.75rem) clamp(1.5rem, 5vw, 3rem);
+        border-radius: 20px;
+        background: #fbf3e4;
+        box-shadow: 0 10px 40px rgb(0 0 0 / 40%);
+      }
+
+      .site-curtain__logo {
+        display: block;
+        width: clamp(120px, 26vw, 230px);
+        height: auto;
+      }
+
+      .site-curtain.is-open {
+        pointer-events: none;
+        animation: site-curtain-fade 0.4s ease 1.55s forwards;
+      }
+
+      .site-curtain.is-open .site-curtain__panel--left {
+        transform: translateX(-3%) scaleX(0.07);
+      }
+
+      .site-curtain.is-open .site-curtain__panel--right {
+        transform: translateX(3%) scaleX(0.07);
+      }
+
+      .site-curtain.is-open .site-curtain__brand {
+        opacity: 0;
+      }
+
+      /* Phones: the two halves drop, one just after the other. */
+      @media screen and (max-width: 749px) {
+        .site-curtain__panel {
+          transition-timing-function: cubic-bezier(0.55, 0, 0.85, 0.35);
+        }
+
+        .site-curtain__panel--left {
+          transform-origin: left top;
+        }
+
+        .site-curtain__panel--right {
+          transform-origin: right top;
+          transition-delay: 0.15s;
+        }
+
+        .site-curtain.is-open .site-curtain__panel--left {
+          transform: translateY(125%) rotate(-7deg);
+        }
+
+        .site-curtain.is-open .site-curtain__panel--right {
+          transform: translateY(125%) rotate(7deg);
+        }
+      }
+
+      @keyframes site-curtain-fade {
+        to {
+          opacity: 0;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .site-curtain__panel {
+          transition: none;
+        }
+
+        .site-curtain.is-open {
+          animation-delay: 0s;
+          animation-duration: 0.3s;
+        }
+      }
+    </style>
+    <script>
+      (() => {
+        const root = document.documentElement;
+        try {
+          if ({{ settings.curtain_once_per_session | json }} && sessionStorage.getItem('theme:curtain-seen')) return;
+        } catch (error) {
+          // Storage can be blocked; show the curtains anyway.
+        }
+        root.classList.add('curtain-active');
+      })();
+    </script>
+    <noscript>
+      <style>
+        .site-curtain {
+          display: none !important;
+        }
+
+        html.curtain-active {
+          overflow: auto;
+        }
+      </style>
+    </noscript>
+  {%- elsif part == 'body' -%}
+    <div class="site-curtain" data-site-curtain aria-hidden="true">
+      <div class="site-curtain__panel site-curtain__panel--left"></div>
+      <div class="site-curtain__panel site-curtain__panel--right"></div>
+      <div class="site-curtain__brand">
+        <div class="site-curtain__logo-plate">
+          {%- if settings.logo != blank -%}
+            {{
+              settings.logo
+              | image_url: width: 600
+              | image_tag: class: 'site-curtain__logo', alt: '', loading: 'eager', fetchpriority: 'high', sizes: '230px'
+            }}
+          {%- else -%}
+            <img class="site-curtain__logo" src="{{ 'logo.png' | asset_url }}" width="240" height="80" alt="" loading="eager" fetchpriority="high">
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+    <script>
+      (() => {
+        const root = document.documentElement;
+        const curtain = document.querySelector('[data-site-curtain]');
+        if (!curtain) return;
+
+        if (!root.classList.contains('curtain-active')) {
+          curtain.remove();
+          return;
+        }
+
+        const minimumVisibleMs = 900;
+        const openingMs = 2000;
+        let opened = false;
+
+        const open = () => {
+          if (opened) return;
+          opened = true;
+          try {
+            sessionStorage.setItem('theme:curtain-seen', '1');
+          } catch (error) {
+            // Ignore blocked storage.
+          }
+          curtain.classList.add('is-open');
+          root.classList.remove('curtain-active');
+          window.setTimeout(() => curtain.remove(), openingMs);
+        };
+
+        const openWhenReady = () => window.setTimeout(open, Math.max(0, minimumVisibleMs - performance.now()));
+
+        if (document.readyState === 'complete') {
+          openWhenReady();
+        } else {
+          window.addEventListener('load', openWhenReady, { once: true });
+        }
+
+        // Never leave visitors staring at the curtains on a slow connection.
+        window.setTimeout(open, 6000);
+      })();
+    </script>
+  {%- endif -%}
+{%- endif -%}

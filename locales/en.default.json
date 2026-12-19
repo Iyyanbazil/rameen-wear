@@ -188,6 +188,8 @@
     "spec_colour": "Colour",
     "spec_set": "Set",
     "card_colour": "Colour:",
+    "buy_now_short": "Buy",
+    "save_label": "Save",
     "piece_set": "{{ number }}-piece set",
     "save_amount": "Save {{ amount }}",
     "all_products_tab": "All",

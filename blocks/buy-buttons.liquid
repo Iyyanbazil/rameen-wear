@@ -237,11 +237,13 @@
                 <button
                   type="button"
                   class="button custom-buy-now-button"
+                  aria-label="{{ block_settings.buy_now_label | escape }}"
                   style="--collection-buy-now-background: {{ block_settings.buy_now_background }}; --collection-buy-now-color: {{ block_settings.buy_now_text_color }};"
                   data-buy-now-base-url="{{ routes.cart_url }}/"
                   on:click="/handleBuyNow"
                 >
-                  {{ block_settings.buy_now_label | escape }}
+                  <span class="custom-buy-now-button__full">{{ block_settings.buy_now_label | escape }}</span>
+                  <span class="custom-buy-now-button__short" aria-hidden="true">{{ 'content.buy_now_short' | t }}</span>
                 </button>
               {% endif %}
             {% else %}
