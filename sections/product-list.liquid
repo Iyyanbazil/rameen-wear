@@ -153,15 +153,22 @@
           {% for handle in tab_handles %}
             {% assign tab_collection = collections[handle] %}
             <li>
-              <a
-                class="collection-tabs__tab"
-                href="{{ tab_collection.url }}"
-                aria-current="{% if source_collection.handle == handle %}true{% else %}false{% endif %}"
-                ref="tabs[]"
-                on:click="/selectCollection"
-              >
-                {{- tab_collection.title | escape -}}
-              </a>
+              {% if tab_collection.metafields.custom.coming_soon.value %}
+                <span class="collection-tabs__tab collection-tabs__tab--coming-soon">
+                  {{- tab_collection.title | escape }}
+                  {% render 'coming-soon-badge', collection: tab_collection -%}
+                </span>
+              {% else %}
+                <a
+                  class="collection-tabs__tab"
+                  href="{{ tab_collection.url }}"
+                  aria-current="{% if source_collection.handle == handle %}true{% else %}false{% endif %}"
+                  ref="tabs[]"
+                  on:click="/selectCollection"
+                >
+                  {{- tab_collection.title | escape -}}
+                </a>
+              {% endif %}
             </li>
           {% endfor %}
         </ul>

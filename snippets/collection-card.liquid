@@ -47,6 +47,7 @@
     {% if section.settings.layout_type == 'bento' %}collection-card--image-height-fixed{% endif %}
     {% if section.settings.layout_type == 'editorial' %}collection-card--flexible-aspect-ratio{% endif %}
     {% if block_settings.background_color != blank %} color-custom-{{ block.id }}{% endif %}
+    {% if collection.metafields.custom.coming_soon.value %} collection-card--coming-soon{% endif %}
   "
   data-block-id="{{ block.id }}"
   {% if onboarding %}
@@ -62,14 +63,21 @@
 >
   <a
     class="collection-card__link"
-    {% unless onboarding %}
+    {% unless onboarding or collection.metafields.custom.coming_soon.value %}
       href="{{ collection.url }}"
     {% endunless %}
   >
     <span class="visually-hidden">{{ collection.title }}</span>
   </a>
   <div class="collection-card__inner">
-    {{ card_image }}
+    {% if collection.metafields.custom.coming_soon.value %}
+      <div class="coming-soon-media">
+        {{ card_image }}
+        {% render 'coming-soon-badge', collection: collection %}
+      </div>
+    {% else %}
+      {{ card_image }}
+    {% endif %}
     <div class="collection-card__content layout-panel-flex--column">
       {{ children }}
     </div>

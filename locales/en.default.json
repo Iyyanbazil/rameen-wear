@@ -189,6 +189,8 @@
     "spec_set": "Set",
     "card_colour": "Colour:",
     "buy_now_short": "Buy",
+    "coming_soon": "Coming soon",
+    "coming_soon_message": "This collection is coming soon. Please check back shortly.",
     "save_label": "Save",
     "piece_set": "{{ number }}-piece set",
     "save_amount": "Save {{ amount }}",

@@ -1,0 +1,82 @@
+{%- doc -%}
+  "Coming soon" label for a collection whose custom.coming_soon metafield is true.
+  Renders nothing for other collections.
+
+  @param {object} collection - The collection to check
+
+  @example
+  {% render 'coming-soon-badge', collection: collection %}
+{%- enddoc -%}
+
+{%- if collection.metafields.custom.coming_soon.value -%}
+  <span class="coming-soon-badge">{{ 'content.coming_soon' | t }}</span>
+{%- endif -%}
+
+{% stylesheet %}
+  .coming-soon-badge {
+    display: inline-block;
+    justify-self: center;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #c9584c;
+    color: #fff;
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* Coming soon cards and circles: blurred, not clickable, label in the middle. */
+  .coming-soon-media {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+  }
+
+  :is(.coming-soon-media, .round-collection-list__link--coming-soon .round-collection-list__image-wrapper) :is(img, video, svg:not(.round-collection-list__soon)) {
+    filter: blur(3px) brightness(0.85);
+  }
+
+  .round-collection-list__link--coming-soon .round-collection-list__image-wrapper :is(img, svg:not(.round-collection-list__soon)) {
+    filter: blur(1.5px) brightness(0.9);
+  }
+
+  .coming-soon-media .coming-soon-badge {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    text-align: center;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .coming-soon-media .coming-soon-badge {
+    padding: 7px 14px;
+    font-size: 0.75rem;
+  }
+
+  .round-collection-list__image-wrapper:has(.round-collection-list__soon) {
+    position: relative;
+  }
+
+  .round-collection-list__link--coming-soon,
+  .collection-card--coming-soon,
+  .collection-card--coming-soon .collection-card__link,
+  .collection-tabs__tab--coming-soon {
+    cursor: default;
+  }
+
+  .round-collection-list__link--coming-soon:hover .round-collection-list__image-wrapper {
+    transform: none;
+  }
+
+  .collection-tabs__tab--coming-soon {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.6;
+  }
+{% endstylesheet %}

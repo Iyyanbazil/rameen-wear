@@ -34,6 +34,13 @@
 <div
   class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
 ></div>
+{% if collection.metafields.custom.coming_soon.value %}
+  <div class="collection-coming-soon">
+    {% render 'coming-soon-badge', collection: collection %}
+    <p class="collection-coming-soon__text">{{ 'content.coming_soon_message' | t }}</p>
+    <a class="button" href="{{ routes.all_products_collection_url }}">{{ 'actions.continue_shopping' | t }}</a>
+  </div>
+{% else %}
 <collection-component view-event-payload="{{ collection | standard_event_data: 'view' | escape }}">
   <results-list
     class="section product-grid-container{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
@@ -91,8 +98,26 @@
 
   </results-list>
 </collection-component>
+{% endif %}
 
 {% stylesheet %}
+  .collection-coming-soon {
+    display: grid;
+    justify-items: center;
+    gap: var(--gap-md);
+    padding: var(--padding-3xl) var(--padding-lg) var(--padding-6xl);
+    text-align: center;
+  }
+
+  .collection-coming-soon .coming-soon-badge {
+    padding: 8px 18px;
+    font-size: 1rem;
+  }
+
+  .collection-coming-soon__text {
+    margin: 0;
+  }
+
   .product-grid-container .buy-buttons-block {
     --height-buy-buttons: 40px;
 
