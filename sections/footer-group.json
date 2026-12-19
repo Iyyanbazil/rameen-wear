@@ -8,73 +8,257 @@
   "name": "t:names.footer",
   "sections": {
     "footer-benefits": {
-      "type": "footer",
+      "type": "store-benefits",
       "blocks": {
         "shipping": {
-          "type": "group",
-          "settings": { "content_direction": "row", "vertical_on_mobile": false, "horizontal_alignment": "flex-start", "vertical_alignment": "center", "gap": 16, "width": "fill", "height": "fit" },
-          "blocks": {
-            "icon": { "type": "icon", "settings": { "icon": "box", "width": 28 }, "blocks": {} },
-            "text": { "type": "text", "settings": { "text": "<p><strong>Quick Shipping</strong> All orders are processed same or next day for delivery</p>", "width": "100%", "type_preset": "paragraph", "font_size": "0.75rem" }, "blocks": {} }
-          },
-          "block_order": ["icon", "text"]
+          "type": "benefit",
+          "settings": {
+            "icon": "delivery",
+            "title": "Fast delivery",
+            "text": "Orders are processed the same or next day and shipped nationwide."
+          }
         },
         "payments": {
-          "type": "group",
-          "settings": { "content_direction": "row", "vertical_on_mobile": false, "horizontal_alignment": "flex-start", "vertical_alignment": "center", "gap": 16, "width": "fill", "height": "fit" },
-          "blocks": {
-            "icon": { "type": "icon", "settings": { "icon": "price_tag", "width": 28 }, "blocks": {} },
-            "text": { "type": "text", "settings": { "text": "<p><strong>Payment Methods.</strong> We offer Credit/Debit Card, COD, JazzCash and Easypaisa</p>", "width": "100%", "type_preset": "paragraph", "font_size": "0.75rem" }, "blocks": {} }
-          },
-          "block_order": ["icon", "text"]
+          "type": "benefit",
+          "settings": {
+            "icon": "payment",
+            "title": "Secure payments",
+            "text": "Pay by card, cash on delivery, JazzCash or Easypaisa."
+          }
         },
         "exchanges": {
-          "type": "group",
-          "settings": { "content_direction": "row", "vertical_on_mobile": false, "horizontal_alignment": "flex-start", "vertical_alignment": "center", "gap": 16, "width": "fill", "height": "fit" },
-          "blocks": {
-            "icon": { "type": "icon", "settings": { "icon": "return", "width": 28 }, "blocks": {} },
-            "text": { "type": "text", "settings": { "text": "<p><strong>Exchanges</strong> 7 Days Exchange - Product(s) bought on SALE cannot be exchanged or returned</p>", "width": "100%", "type_preset": "paragraph", "font_size": "0.75rem" }, "blocks": {} }
-          },
-          "block_order": ["icon", "text"]
+          "type": "benefit",
+          "settings": {
+            "icon": "exchange",
+            "title": "7-day exchange",
+            "text": "Easy exchanges within 7 days. Sale items are final."
+          }
         }
       },
-      "block_order": ["shipping", "payments", "exchanges"],
-      "name": "Store benefits",
-      "settings": { "section_width": "page-width", "gap": 40, "background_color": "{{ settings.color_palette.background }}", "padding-block-start": 18, "padding-block-end": 18 }
+      "block_order": [
+        "shipping",
+        "payments",
+        "exchanges"
+      ],
+      "settings": {}
     },
     "footer_QAE7jb": {
       "type": "footer",
       "blocks": {
-        "menu_ywDwTf": { "type": "menu", "name": "t:names.menu", "settings": { "menu": "footer", "heading": "OUR COMPANY", "menu_spacing": 8, "show_as_accordion": false, "accordion_icon": "caret", "accordion_dividers": false, "heading_preset": "h5", "link_preset": "paragraph" }, "blocks": {} },
-        "menu_UR3gWa": { "type": "footer-collections", "name": "t:names.collection_list", "settings": { "heading": "COLLECTIONS", "collection_list": ["abayas", "hijab-caps", "stalers", "new-arrivals", "4-piece", "hood-abaya"], "max_collections": 6 }, "blocks": {} },
-        "menu_4KapTg": { "type": "menu", "name": "t:names.menu", "settings": { "menu": "", "heading": "USEFUL LINKS", "menu_spacing": 8, "show_as_accordion": false, "accordion_icon": "caret", "accordion_dividers": false, "heading_preset": "h5", "link_preset": "paragraph" }, "blocks": {} },
+        "menu_ywDwTf": {
+          "type": "menu",
+          "name": "t:names.menu",
+          "settings": {
+            "menu": "footer",
+            "heading": "OUR COMPANY",
+            "menu_spacing": 8,
+            "show_as_accordion": false,
+            "accordion_icon": "caret",
+            "accordion_dividers": false,
+            "heading_preset": "h5",
+            "link_preset": "paragraph"
+          },
+          "blocks": {}
+        },
+        "menu_UR3gWa": {
+          "type": "footer-collections",
+          "name": "t:names.collection_list",
+          "settings": {
+            "heading": "COLLECTIONS",
+            "collection_list": [
+              "abayas",
+              "hijab-caps",
+              "stalers",
+              "new-arrivals",
+              "4-piece",
+              "hood-abaya"
+            ],
+            "max_collections": 6
+          },
+          "blocks": {}
+        },
+        "menu_4KapTg": {
+          "type": "menu",
+          "name": "t:names.menu",
+          "settings": {
+            "menu": "",
+            "heading": "USEFUL LINKS",
+            "menu_spacing": 8,
+            "show_as_accordion": false,
+            "accordion_icon": "caret",
+            "accordion_dividers": false,
+            "heading_preset": "h5",
+            "link_preset": "paragraph"
+          },
+          "blocks": {}
+        },
         "newsletter": {
           "type": "group",
-          "settings": { "content_direction": "column", "horizontal_alignment_flex_direction_column": "flex-start", "vertical_alignment_flex_direction_column": "flex-start", "gap": 14, "width": "fill", "height": "fit" },
-          "blocks": {
-            "footer_logo": { "type": "logo", "settings": { "inverse": false, "unit": "pixel", "pixel_height": 64, "custom_mobile_size": true, "unit_mobile": "pixel", "pixel_height_mobile": 56, "padding-block-start": 0, "padding-block-end": 8, "padding-inline-start": 0, "padding-inline-end": 0 }, "blocks": {} },
-            "heading": { "type": "text", "settings": { "text": "<h5><strong>JOIN #RAMEENFAM</strong></h5>", "width": "100%", "type_preset": "h5" }, "blocks": {} },
-            "description": { "type": "text", "settings": { "text": "<p>Sign up for Rameen Wear updates to receive information about new arrivals, future events and special offers.</p>", "width": "100%", "type_preset": "paragraph", "font_size": "0.75rem" }, "blocks": {} },
-            "signup": { "type": "email-signup", "settings": { "width": "fill", "heading": "", "border_style": "all", "input_style": "custom", "border_width": 1, "border_radius": 10, "input_background_color": "#ffffff", "input_text_color": "{{ settings.color_palette.foreground }}", "input_border_color": "#DDDDDD", "input_type_preset": "paragraph", "style_class": "button", "display_type": "text", "label": "SUBSCRIBE!", "integrated_button": false, "button_type_preset": "paragraph" }, "blocks": {} },
-            "follow": { "type": "text", "settings": { "text": "<h5><strong>FOLLOW US</strong></h5>", "width": "100%", "type_preset": "h5", "padding-block-start": 12 }, "blocks": {} },
-            "social": { "type": "social-links", "settings": { "icon_color": "#000000", "facebook_url": "", "instagram_url": "", "youtube_url": "", "tiktok_url": "", "twitter_url": "", "threads_url": "", "linkedin_url": "", "whatsapp_url": "", "snapchat_url": "", "pinterest_url": "" }, "blocks": {} }
+          "settings": {
+            "content_direction": "column",
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "flex-start",
+            "gap": 14,
+            "width": "fill",
+            "height": "fit"
           },
-          "block_order": ["footer_logo", "heading", "description", "signup", "follow", "social"]
+          "blocks": {
+            "footer_logo": {
+              "type": "logo",
+              "settings": {
+                "inverse": false,
+                "unit": "pixel",
+                "pixel_height": 64,
+                "custom_mobile_size": true,
+                "unit_mobile": "pixel",
+                "pixel_height_mobile": 56,
+                "padding-block-start": 0,
+                "padding-block-end": 8,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "heading": {
+              "type": "text",
+              "settings": {
+                "text": "<h5><strong>JOIN #RAMEENFAM</strong></h5>",
+                "width": "100%",
+                "type_preset": "h5"
+              },
+              "blocks": {}
+            },
+            "description": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Sign up for Rameen Wear updates to receive information about new arrivals, future events and special offers.</p>",
+                "width": "100%",
+                "type_preset": "paragraph",
+                "font_size": "0.75rem"
+              },
+              "blocks": {}
+            },
+            "signup": {
+              "type": "email-signup",
+              "settings": {
+                "width": "fill",
+                "heading": "",
+                "border_style": "all",
+                "input_style": "custom",
+                "border_width": 1,
+                "border_radius": 10,
+                "input_background_color": "#ffffff",
+                "input_text_color": "{{ settings.color_palette.foreground }}",
+                "input_border_color": "#DDDDDD",
+                "input_type_preset": "paragraph",
+                "style_class": "button",
+                "display_type": "text",
+                "label": "SUBSCRIBE!",
+                "integrated_button": false,
+                "button_type_preset": "paragraph"
+              },
+              "blocks": {}
+            },
+            "follow": {
+              "type": "text",
+              "settings": {
+                "text": "<h5><strong>FOLLOW US</strong></h5>",
+                "width": "100%",
+                "type_preset": "h5",
+                "padding-block-start": 12
+              },
+              "blocks": {}
+            },
+            "social": {
+              "type": "social-links",
+              "settings": {
+                "icon_color": "#000000",
+                "facebook_url": "",
+                "instagram_url": "",
+                "youtube_url": "",
+                "tiktok_url": "",
+                "twitter_url": "",
+                "threads_url": "",
+                "linkedin_url": "",
+                "whatsapp_url": "",
+                "snapchat_url": "",
+                "pinterest_url": ""
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "footer_logo",
+            "heading",
+            "description",
+            "signup",
+            "follow",
+            "social"
+          ]
         }
       },
-      "block_order": ["menu_ywDwTf", "menu_UR3gWa", "menu_4KapTg", "newsletter"],
+      "block_order": [
+        "menu_ywDwTf",
+        "menu_UR3gWa",
+        "menu_4KapTg",
+        "newsletter"
+      ],
       "name": "t:names.footer",
-      "settings": { "section_width": "page-width", "gap": 32, "background_color": "#f2e3d9", "enable_gradient": true, "gradient_start": "#f2e3d9", "gradient_end": "#fff8f3", "padding-block-start": 54, "padding-block-end": 54 }
+      "settings": {
+        "section_width": "page-width",
+        "gap": 32,
+        "background_color": "#f2e3d9",
+        "enable_gradient": true,
+        "gradient_start": "#f2e3d9",
+        "gradient_end": "#fff8f3",
+        "padding-block-start": 54,
+        "padding-block-end": 54
+      }
     },
     "utilities": {
       "type": "footer-utilities",
       "blocks": {
-        "footer_copyright_gF93Yj": { "type": "footer-copyright", "name": "t:names.copyright", "settings": { "show_powered_by": true, "font_size": "0.75rem", "case": "none" }, "blocks": {} },
-        "payment_icons": { "type": "payment-icons", "name": "t:names.payment_icons", "settings": { "horizontal_alignment": "flex-end", "gap": 8 }, "blocks": {} }
+        "footer_copyright_gF93Yj": {
+          "type": "footer-copyright",
+          "name": "t:names.copyright",
+          "settings": {
+            "show_powered_by": true,
+            "font_size": "0.75rem",
+            "case": "none"
+          },
+          "blocks": {}
+        },
+        "payment_icons": {
+          "type": "payment-icons",
+          "name": "t:names.payment_icons",
+          "settings": {
+            "horizontal_alignment": "flex-end",
+            "gap": 8
+          },
+          "blocks": {}
+        }
       },
-      "block_order": ["footer_copyright_gF93Yj", "payment_icons"],
-      "settings": { "section_width": "page-width", "gap": 24, "divider_thickness": 1, "divider_color": "#d9c4b7", "background_color": "#f2e3d9", "enable_gradient": true, "gradient_start": "#f2e3d9", "gradient_end": "#fff8f3", "padding-block-start": 14, "padding-block-end": 14 }
+      "block_order": [
+        "footer_copyright_gF93Yj",
+        "payment_icons"
+      ],
+      "settings": {
+        "section_width": "page-width",
+        "gap": 24,
+        "divider_thickness": 1,
+        "divider_color": "#d9c4b7",
+        "background_color": "#f2e3d9",
+        "enable_gradient": true,
+        "gradient_start": "#f2e3d9",
+        "gradient_end": "#fff8f3",
+        "padding-block-start": 14,
+        "padding-block-end": 14
+      }
     }
   },
-  "order": ["footer-benefits", "footer_QAE7jb", "utilities"]
+  "order": [
+    "footer-benefits",
+    "footer_QAE7jb",
+    "utilities"
+  ]
 }

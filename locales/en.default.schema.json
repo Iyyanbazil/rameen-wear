@@ -260,6 +260,8 @@
     "show_physical_stores_help": "Also list locations marked as a physical storefront that have the product in stock, even when they don't offer pickup."
   },
   "names": {
+    "store_benefits": "Store promises",
+    "store_benefit": "Promise",
     "page_curtain": "Page curtain",
     "product_boxed_header": "Product summary",
     "product_feature_tiles": "Product highlights",
@@ -433,6 +435,9 @@
     "comparison_slider": "Comparison slider"
   },
   "options": {
+    "benefit_delivery": "Delivery",
+    "benefit_payment": "Payment",
+    "benefit_exchange": "Exchange",
     "spec_care": "Care instructions",
     "spec_description": "From description",
     "spec_information": "Product information",
@@ -762,6 +767,11 @@
     "below_media": "Below media"
   },
   "settings": {
+    "benefit_icon": "Icon",
+    "benefit_title": "Title",
+    "benefit_text": "Text",
+    "benefit_link_label": "Link label",
+    "benefit_link": "Link",
     "use_theme_banner": "Use the same banner on every collection",
     "product_hide_on_mobile": "Hide product on mobile",
     "product_page_style": "Page style",
