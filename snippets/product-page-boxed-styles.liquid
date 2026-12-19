@@ -419,6 +419,15 @@
     margin: 0;
   }
 
+  /* Phones: keep the main image clear of the screen edges. */
+  @media screen and (max-width: 749px) {
+    .product-information--boxed .product-information__media {
+      box-sizing: border-box;
+      padding-inline: 14px;
+      margin-block-end: 12px;
+    }
+  }
+
   @media screen and (max-width: 449px) {
     .product-information--boxed .product-features {
       grid-template-columns: minmax(0, 1fr);

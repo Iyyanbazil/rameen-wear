@@ -264,6 +264,30 @@
       flex-basis: 50%;
     }
   }
+
+  /* Phones: smaller circles and less space before the collection heading. */
+  @media screen and (max-width: 749px) {
+    .round-collection-list {
+      --round-collection-size: min(82px, calc(100% - 8px));
+    }
+
+    .round-collection-list__item {
+      flex-basis: 26%;
+    }
+
+    .round-collection-list__nav {
+      padding-block-end: 0;
+    }
+
+    .round-collection-list__items {
+      padding-block-end: var(--padding-xs);
+    }
+
+    .round-collection-list__current-heading {
+      margin-block-start: var(--padding-md);
+      padding-block: var(--padding-xs);
+    }
+  }
 {% endstylesheet %}
 
 {% schema %}
