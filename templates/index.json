@@ -183,11 +183,9 @@
           "abayas",
           "hijab-caps",
           "stalers",
-          "new-arrivals",
-          "4-piece",
-          "hood-abaya",
           "hoddie-abaya",
-          "new-arrival"
+          "4-piece-abaya",
+          "kaftan-abaya"
         ],
         "layout_type": "grid",
         "carousel_on_mobile": true,
@@ -301,14 +299,14 @@
         "layout": "media-left",
         "background_color": "{{ settings.color_palette.background }}",
         "media_background_color": "#f3ede4",
+        "product_hide_on_mobile": true,
         "media_eyebrow": "The Noura Collection",
         "media_heading": "Grace in Every <em>Movement.</em>",
         "media_description": "Effortless elegance, flowing silhouettes and timeless modesty.",
         "media_button_label": "Explore Collection",
         "media_collection": "4-piece",
         "padding-block-start": 0,
-        "padding-block-end": 0,
-        "product_hide_on_mobile": true
+        "padding-block-end": 0
       }
     },
     "brand_banner": {
@@ -318,7 +316,12 @@
         "background_color": "",
         "overlap_header": false,
         "enable_banner_overlay": false,
+        "banner_overlay_color": "#666666",
+        "banner_overlay_opacity": 30,
         "banner_button_label": "",
+        "banner_button_background": "#ff654f",
+        "banner_button_text_color": "#ffffff",
+        "banner_button_link": "",
         "section_width": "full-width",
         "padding-block-start": 0,
         "padding-block-end": 0
@@ -550,10 +553,6 @@
                       },
                       "blocks": {}
                     },
-                    "judge_me_reviews_preview_badge_bRRWDk": {
-                      "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
-                      "settings": {}
-                    },
                     "no_reviews": {
                       "type": "_product-card-review-empty",
                       "settings": {},
@@ -562,7 +561,6 @@
                   },
                   "block_order": [
                     "product_title_nKpHR3",
-                    "judge_me_reviews_preview_badge_bRRWDk",
                     "no_reviews"
                   ]
                 },
