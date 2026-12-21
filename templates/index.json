@@ -296,7 +296,7 @@
       },
       "name": "t:names.featured_product",
       "settings": {
-        "product": "silver-grey-noura-tie-cuff-batwing-abaya-4-piece",
+        "product": "4-piece-abaya-silver-grey-noura-tie-cuff-batwing-abaya",
         "layout": "media-left",
         "background_color": "{{ settings.color_palette.background }}",
         "media_background_color": "#f3ede4",
