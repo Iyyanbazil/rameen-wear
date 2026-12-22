@@ -84,6 +84,16 @@
     height: 32px;
   }
 
+  /* "Added" label: only visible with the tick, never while the button is idle. */
+  .add-to-cart-text--added {
+    opacity: 0;
+    white-space: nowrap;
+  }
+
+  .add-to-cart-button[data-added='true'] .add-to-cart-text--added {
+    opacity: 1;
+  }
+
   [data-added='true'] .add-to-cart-text,
   [data-added='true'] .add-to-cart__added {
     animation-name: atc-slide;

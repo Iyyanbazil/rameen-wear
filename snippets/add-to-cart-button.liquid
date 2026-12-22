@@ -47,12 +47,13 @@
         {{- 'icon-add-to-cart.svg' | inline_asset_content -}}
       </span>
     {% endif %}
-    {{- add_to_cart_text | default: default_add_to_cart_text -}}
+    <span class="add-to-cart-text">{{- add_to_cart_text | default: default_add_to_cart_text -}}</span>
     {% comment %} checkmark burst markup {% endcomment %}
     <span class="add-to-cart__added">
       <span class="svg-wrapper add-to-cart__added-icon">
         {{- 'icon-checkmark-burst.svg' | inline_asset_content -}}
       </span>
+      <span class="add-to-cart-text--added">{{ 'actions.added' | t }}</span>
     </span>
   </button>
 </add-to-cart-component>
