@@ -38,6 +38,17 @@
         overflow: hidden;
       }
 
+      /* While the curtains are up, skip the cross-page fade so the previous/new page UI never shows through before them. */
+      html.curtain-active::view-transition-group(*),
+      html.curtain-active::view-transition-old(*),
+      html.curtain-active::view-transition-new(*) {
+        animation: none !important;
+      }
+
+      html.curtain-active::view-transition-old(root) {
+        display: none;
+      }
+
       html.curtain-active .site-curtain,
       .site-curtain.is-open {
         display: block;
