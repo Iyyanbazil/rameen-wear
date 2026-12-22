@@ -42,14 +42,11 @@
     "type_case_h6": "none",
     "page_background_color": "{{ settings.color_palette.background }}",
     "page_width": "narrow",
-    "section_reveal_enabled": true,
-    "card_hover_effect": "subtle-zoom",
-    "product_card_style": "boxed",
-    "product_card_autoplay": 5,
-    "product_card_wishlist": false,
     "curtain_enabled": true,
     "curtain_color": "#8f2f2f",
     "curtain_once_per_session": false,
+    "section_reveal_enabled": true,
+    "card_hover_effect": "subtle-zoom",
     "badge_position": "top-right",
     "badge_corner_radius": 2,
     "badge_sale_background_color": "{{ settings.color_palette.color2 }}",
@@ -85,6 +82,9 @@
     "currency_code_enabled_product_pages": false,
     "currency_code_enabled_product_cards": false,
     "currency_code_enabled_cart_items": false,
+    "product_card_style": "boxed",
+    "product_card_autoplay": 5,
+    "product_card_wishlist": false,
     "quick_add_background": "{{ settings.color_palette.background }}",
     "quick_add_text": "{{ settings.color_palette.foreground }}",
     "variant_swatch_width": 18,
@@ -101,8 +101,8 @@
     "variant_button_width": "equal-width-buttons",
     "content_for_index": [],
     "blocks": {
-      "14060646107696862457": {
-        "type": "shopify://apps/judge-me-reviews/blocks/judgeme_core/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+      "8208493610395315515": {
+        "type": "shopify://apps/dondy-whatsapp/blocks/app-block/7f5a70cb-e171-4cc7-ac02-e2220203abd6",
         "disabled": false,
         "settings": {}
       }
