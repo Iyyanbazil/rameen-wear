@@ -335,19 +335,21 @@ class ProductFormComponent extends Component {
 
   /** @param {Event} event */
   handleBuyNow(event) {
+    // Keep the click from reaching the surrounding product card, which would open the product page.
     event.preventDefault();
+    event.stopPropagation();
 
     const target = event.target;
     const button = target instanceof Element ? target.closest('[data-buy-now-base-url]') : null;
-    const variantInput = this.#getVariantIdInput();
+    const variantId = this.#getVariantIdInput();
 
-    if (!(button instanceof HTMLButtonElement) || !variantInput?.value) return;
+    if (!(button instanceof HTMLButtonElement) || !variantId) return;
 
     const baseUrl = button.dataset.buyNowBaseUrl;
     if (!baseUrl) return;
 
     const quantity = this.#getQuantity();
-    const checkoutUrl = new URL(`${baseUrl}${encodeURIComponent(variantInput.value)}:${quantity}`, window.location.origin);
+    const checkoutUrl = new URL(`${baseUrl}${encodeURIComponent(variantId)}:${quantity}`, window.location.origin);
     window.location.assign(checkoutUrl.toString());
   }
 

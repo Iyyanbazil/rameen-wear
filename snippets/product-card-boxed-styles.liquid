@@ -234,6 +234,20 @@
     grid-template-rows: auto;
   }
 
+  /* Added state: hide the label fully and draw the checkmark in black on the outlined button. */
+  .product-card--boxed.product-card--boxed .buy-buttons-block .add-to-cart-button[data-added='true'] {
+    color: #000;
+  }
+
+  .product-card--boxed.product-card--boxed .buy-buttons-block .add-to-cart-button[data-added='true'] .add-to-cart-text,
+  .product-card--boxed.product-card--boxed .buy-buttons-block .add-to-cart-button[data-added='true'] .add-to-cart-icon {
+    visibility: hidden;
+  }
+
+  .product-card--boxed.product-card--boxed .buy-buttons-block .add-to-cart-button[data-added='true'] .add-to-cart__added {
+    color: #000;
+  }
+
   .product-card--boxed.product-card--boxed .buy-buttons-block .add-to-cart-button:disabled {
     border-color: transparent;
     background: rgb(var(--color-foreground-rgb) / 8%);
