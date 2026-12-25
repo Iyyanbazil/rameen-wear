@@ -92,6 +92,19 @@
       endif
     %}
 
+{%- liquid
+  assign has_products_link = false
+  for menu_link in block_settings.menu.links
+    # The catalog link is shown as "Collections" and opens the category list, so it does not count.
+    assign menu_link_title_downcase = menu_link.title | downcase
+    if menu_link.type == 'catalog_link' or menu_link_title_downcase == 'catalog'
+      continue
+    endif
+    if menu_link.url == routes.all_products_collection_url or menu_link.url == '/products'
+      assign has_products_link = true
+    endif
+  endfor
+-%}
     {% capture children %}
       {% for link in block_settings.menu.links %}
         {% liquid
@@ -195,6 +208,23 @@
             </div>
           {%- endif -%}
         </li>
+        {%- if forloop.first and has_products_link == false -%}
+          <li
+            class="menu-list__list-item"
+            on:pointerenter="/activate"
+            on:pointerleave="/deactivate"
+          >
+            <a
+              href="{{ routes.all_products_collection_url }}"
+              data-skip-node-update="true"
+              class="menu-list__link{% if request.path == routes.all_products_collection_url %} menu-list__link--active{% endif %}"
+              {% if request.path == routes.all_products_collection_url %}aria-current="page"{% endif %}
+              ref="menuitem"
+            >
+              <span class="menu-list__link-title">{{ 'content.products_menu_link' | t }}</span>
+            </a>
+          </li>
+        {%- endif -%}
       {% endfor %}
       <li
         class="menu-list__list-item"

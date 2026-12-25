@@ -1,0 +1,140 @@
+{%- doc -%}
+  Compact product search for the collection filter bar. It sits inside the filter
+  form, so the field belongs to an external form (rendered by the collection
+  toolbar section) instead of nesting one.
+
+  @param {string} form_id - ID of the external search form
+
+  @example
+  {% render 'collection-search', form_id: 'CollectionSearchForm-desktop' %}
+{%- enddoc -%}
+
+<script
+  src="{{ 'collection-search.js' | asset_url }}"
+  type="module"
+  fetchpriority="low"
+></script>
+
+<collection-search-component
+  class="collection-search"
+  data-error-text="{{ 'content.products_load_error' | t | escape }}"
+>
+  <div class="collection-search__field">
+    <label class="visually-hidden" for="{{ form_id }}-input">
+      {{ 'content.search_input_label' | t }}
+    </label>
+    <input
+      class="collection-search__input"
+      id="{{ form_id }}-input"
+      type="search"
+      name="q"
+      form="{{ form_id }}"
+      ref="input"
+      on:input="/handleInput"
+      on:keydown="/handleKeyDown"
+      autocomplete="off"
+      placeholder="{{ 'content.search_input_placeholder' | t | escape }}"
+    >
+    <button
+      class="collection-search__submit button-unstyled"
+      type="button"
+      on:click="/handleSubmit"
+      aria-label="{{ 'content.search' | t | escape }}"
+    >
+      <span class="svg-wrapper" aria-hidden="true">{{ 'icon-search.svg' | inline_asset_content }}</span>
+    </button>
+  </div>
+  <span class="visually-hidden" role="status" ref="status"></span>
+</collection-search-component>
+
+{% stylesheet %}
+  .collection-search {
+    display: block;
+    flex: 1 1 12rem;
+    max-width: 26rem;
+    min-width: 0;
+    margin-inline: auto;
+  }
+
+  .collection-search[hidden] {
+    display: none;
+  }
+
+  .collection-search__field {
+    display: flex;
+    align-items: center;
+    border: 1px solid rgb(var(--color-foreground-rgb) / 25%);
+    border-radius: 999px;
+    padding-inline: var(--padding-lg) var(--padding-2xs);
+    background: var(--color-background);
+  }
+
+  .collection-search__field:focus-within {
+    border-color: var(--color-foreground);
+  }
+
+  /* Two classes so the theme's grey input fill does not apply here. */
+  .collection-search .collection-search__input {
+    flex: 1;
+    min-width: 0;
+    min-height: 42px;
+    border: 0;
+    box-shadow: none;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  .collection-search__submit {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    color: var(--color-foreground);
+    cursor: pointer;
+  }
+
+  .collection-search__submit .svg-wrapper {
+    width: var(--icon-size-sm);
+    height: var(--icon-size-sm);
+  }
+
+  collection-search-component[aria-busy='true'] .collection-search__field {
+    opacity: 0.6;
+  }
+
+  .collection-search-mobile {
+    grid-column: var(--centered);
+    padding: var(--padding-xs) var(--padding-lg);
+  }
+
+  .collection-search-mobile .collection-search {
+    max-width: none;
+  }
+
+  @media screen and (min-width: 750px) {
+    .collection-search-mobile {
+      display: none;
+    }
+  }
+
+  .collection-search-results {
+    grid-column: var(--centered);
+    min-width: 0;
+    padding: var(--padding-md) var(--padding-lg) var(--padding-2xl);
+  }
+
+  .collection-search-results[hidden] {
+    display: none;
+  }
+
+  .collection-search-results [data-search-summary]:not(.visually-hidden) {
+    text-align: center;
+  }
+
+  /* While results are showing, filters and the grid do not apply to them. */
+  .collection-wrapper.is-searching .main-collection-grid,
+  .collection-wrapper.is-searching .facets-toggle,
+  .collection-wrapper.is-searching .facets__form > :not(.collection-search) {
+    display: none;
+  }
+{% endstylesheet %}

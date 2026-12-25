@@ -7,6 +7,12 @@
   dir="{{ request.locale.direction | default: 'ltr' }}"
 >
   <head>
+    {%- comment -%} /products would otherwise show the category list, so send it to All products. {%- endcomment -%}
+    {%- if request.path == '/products' -%}
+      <script>
+        window.location.replace({{ routes.all_products_collection_url | json }} + window.location.search);
+      </script>
+    {%- endif -%}
     {%- if settings.favicon != blank -%}
       <link
         rel="icon"

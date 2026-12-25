@@ -18,7 +18,7 @@
 %}
 
 <section
-  class="collection-banner{% if banner_image == blank and section.settings.use_theme_banner == false %} collection-banner--without-image{% endif %}"
+  class="collection-banner{% if section.settings.use_theme_banner %} collection-banner--theme{% endif %}{% if banner_image == blank and section.settings.use_theme_banner == false %} collection-banner--without-image{% endif %}"
   style="
     --collection-banner-height: {{ section.settings.height }}px;
     --collection-banner-mobile-height: {{ section.settings.mobile_height }}px;
@@ -30,13 +30,26 @@
     <div class="collection-banner__media" aria-hidden="true">
       <img
         class="collection-banner__image collection-banner__image--theme"
-        src="{{ 'abayas-collection-banner.jpg' | asset_url }}"
-        width="3840"
-        height="1040"
+        src="{{ 'collection-cover.jpg' | asset_url }}"
+        width="1920"
+        height="600"
         loading="{{ image_loading }}"
         fetchpriority="{{ image_fetchpriority }}"
         alt=""
       >
+      <video
+        class="collection-banner__image collection-banner__image--theme collection-banner__video"
+        width="1920"
+        height="600"
+        autoplay
+        loop
+        muted
+        playsinline
+        preload="metadata"
+        poster="{{ 'collection-cover.jpg' | asset_url }}"
+      >
+        <source src="{{ 'collection-cover.mp4' | asset_url }}" type="video/mp4">
+      </video>
     </div>
     <div class="collection-banner__overlay"></div>
   {% elsif banner_image != blank %}
@@ -57,7 +70,9 @@
   {% endif %}
 
   <div class="collection-banner__content">
-    <h1 class="collection-banner__title">{{ collection.title | escape }}</h1>
+    {% if collection != blank and section.settings.use_theme_banner == false %}
+      <h1 class="collection-banner__title">{{ collection.title | escape }}</h1>
+    {% endif %}
 
     {% if section.settings.show_description and collection.description != blank %}
       <div class="collection-banner__description rte">
@@ -78,6 +93,10 @@
     isolation: isolate;
   }
 
+  .collection-banner--theme {
+    margin-block-end: var(--margin-2xl);
+  }
+
   .collection-banner__media,
   .collection-banner__overlay {
     position: absolute;
@@ -94,9 +113,36 @@
     object-fit: cover;
   }
 
-  /* Keeps the hanging abaya in view when narrow screens crop the sides. */
+  /* Keeps the models in view when narrow screens crop the sides. */
   .collection-banner__image--theme {
-    object-position: 62% center;
+    position: absolute;
+    inset: 0;
+    object-position: 70% top;
+  }
+
+  @media screen and (min-width: 750px) {
+    .collection-banner--theme {
+      min-height: 0;
+      aspect-ratio: 16 / 5;
+    }
+  }
+
+  /* Phones: the box starts where the models start, so all four stay whole. */
+  @media screen and (max-width: 749px) {
+    .collection-banner.collection-banner--theme:not(.collection-banner--without-image) {
+      min-height: 0;
+      aspect-ratio: 32 / 15;
+    }
+
+    .collection-banner--theme .collection-banner__image--theme {
+      object-position: right top;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .collection-banner__video {
+      display: none;
+    }
   }
 
   .collection-banner__overlay {
@@ -154,7 +200,7 @@
 {
   "name": "t:names.collection_image",
   "enabled_on": {
-    "templates": ["collection"]
+    "templates": ["collection", "list-collections"]
   },
   "settings": [
     {

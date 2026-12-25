@@ -99,6 +99,19 @@
         "
         aria-label="{{ 'accessibility.header_navigation_label' | t }}"
       >
+{%- liquid
+  assign has_products_link = false
+  for menu_link in linklist.links
+    # The catalog link is shown as "Collections" and opens the category list, so it does not count.
+    assign menu_link_title_downcase = menu_link.title | downcase
+    if menu_link.type == 'catalog_link' or menu_link_title_downcase == 'catalog'
+      continue
+    endif
+    if menu_link.url == routes.all_products_collection_url or menu_link.url == '/products'
+      assign has_products_link = true
+    endif
+  endfor
+-%}
         <ul
           class="menu-drawer__menu has-submenu"
           role="list"
@@ -272,6 +285,20 @@
                   </a>
                 {% endif %}
               </li>
+              {%- if forloop.first and has_products_link == false -%}
+                <li
+                  class="menu-drawer__list-item menu-drawer__list-item--flat{% if block_settings.drawer_dividers %} menu-drawer__list-item--divider{% endif %}"
+                  style="--menu-drawer-animation-index: {{ animation_index }};"
+                >
+                  <a
+                    href="{{ routes.all_products_collection_url }}"
+                    class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element"
+                    {% if request.path == routes.all_products_collection_url %}aria-current="page"{% endif %}
+                  >
+                    <span class="menu-drawer__menu-item-text wrap-text">{{ 'content.products_menu_link' | t }}</span>
+                  </a>
+                </li>
+              {%- endif -%}
             {%- endfor -%}
           {% else %}
             {%- comment -%}
@@ -601,6 +628,20 @@
                   </a>
                 {%- endif -%}
               </li>
+              {%- if forloop.first and has_products_link == false -%}
+                <li
+                  class="menu-drawer__list-item menu-drawer__list-item--flat{% if block_settings.drawer_dividers %} menu-drawer__list-item--divider{% endif %}"
+                  style="--menu-drawer-animation-index: {{ animation_index }};"
+                >
+                  <a
+                    href="{{ routes.all_products_collection_url }}"
+                    class="menu-drawer__menu-item menu-drawer__menu-item--mainlist menu-drawer__animated-element"
+                    {% if request.path == routes.all_products_collection_url %}aria-current="page"{% endif %}
+                  >
+                    <span class="menu-drawer__menu-item-text wrap-text">{{ 'content.products_menu_link' | t }}</span>
+                  </a>
+                </li>
+              {%- endif -%}
             {%- endfor -%}
           {% endif %}
         </ul>

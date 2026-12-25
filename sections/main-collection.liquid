@@ -60,29 +60,49 @@
         results_size: collection.products_count
       %}
 
-      {% assign products_per_page = 24 %}
+      <div
+        class="collection-search-results"
+        data-collection-search-target
+        hidden
+      ></div>
 
-      {% if section.settings.enable_infinite_scroll == false %}
-        {% assign products_per_page = section.settings.products_per_page %}
-      {% endif %}
+      {% comment %}
+        In-stock products come first and sold-out products last, keeping the chosen
+        filters and sort order within each group. The order has to cover the whole
+        collection, so up to 250 products load on one page.
+      {% endcomment %}
+      {% assign products_per_page = 250 %}
 
       {% paginate collection.products by products_per_page %}
         {% capture children %}
-          {% for product in collection.products %}
-            <li
-              id="{{ section.id }}-{{ product.id }}"
-              class="product-grid__item product-grid__item--{{ forloop.index0 }}"
-              data-page="{{ paginate.current_page }}"
-              data-product-id="{{ product.id }}"
-              ref="cards[]"
-            >
-              {% content_for 'block',
-                type: '_product-card',
-                id: 'product-card',
-                closest.product: product,
-                product_view_context: 'collection'
+          {% assign card_index = 0 %}
+          {% for sold_out_pass in (0..1) %}
+            {% for product in collection.products %}
+              {% liquid
+                assign product_pass = 0
+                if product.available == false
+                  assign product_pass = 1
+                endif
+                if product_pass != sold_out_pass
+                  continue
+                endif
               %}
-            </li>
+              <li
+                id="{{ section.id }}-{{ product.id }}"
+                class="product-grid__item product-grid__item--{{ card_index }}"
+                data-page="{{ paginate.current_page }}"
+                data-product-id="{{ product.id }}"
+                ref="cards[]"
+              >
+                {% content_for 'block',
+                  type: '_product-card',
+                  id: 'product-card',
+                  closest.product: product,
+                  product_view_context: 'collection'
+                %}
+              </li>
+              {% assign card_index = card_index | plus: 1 %}
+            {% endfor %}
           {% endfor %}
         {% endcapture %}
 

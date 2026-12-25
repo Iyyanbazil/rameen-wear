@@ -41,7 +41,7 @@
   >
     <div
       class="cart-page spacing-style{% if cart.empty? %} cart-page--empty{% endif %}"
-      style="{% render 'spacing-style', settings: section.settings %}"
+      style="{% render 'spacing-style', settings: section.settings %} --cart-accent: {{ settings.color_palette.color1 | default: 'currentColor' }};"
     >
       <div class="cart-page__title">
         {%- content_for 'block', id: 'cart-page-title', type: '_cart-title' %}
@@ -49,6 +49,16 @@
 
       <div class="cart-page__items">
         {%- content_for 'block', id: 'cart-page-items', type: '_cart-products' %}
+
+        {%- unless cart.empty? -%}
+          <a
+            class="cart-page__continue"
+            href="{{ routes.all_products_collection_url }}"
+          >
+            <span aria-hidden="true" class="cart-page__continue-arrow">&larr;</span>
+            {{ 'actions.continue_shopping' | t }}
+          </a>
+        {%- endunless -%}
       </div>
 
       {%- unless cart.empty? -%}
@@ -133,6 +143,87 @@
   @media screen and (min-width: 1400px) {
     .cart-page {
       grid-template-columns: 1fr var(--sidebar-width);
+    }
+  }
+
+  /* Cart page presentation. Scoped to .cart-page so the cart drawer is unaffected. */
+  .cart-page .cart-items .cart-items__table tbody .cart-items__table-row {
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      'media details'
+      'media price'
+      'media quantity'
+      'error error';
+    column-gap: var(--gap-md);
+    row-gap: var(--gap-2xs);
+    padding: var(--padding-md);
+    margin-block-end: var(--margin-md);
+    border: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-10-25));
+    border-radius: 4px;
+  }
+
+  .cart-page .cart-items .cart-items__table tbody .cart-items__table-row:last-child {
+    margin-block-end: 0;
+  }
+
+  .cart-page .cart-items .cart-items__table tbody .cart-items__table-row.removing {
+    padding-block: 0;
+    border-color: transparent;
+  }
+
+  .cart-page .cart-items__price {
+    text-align: start;
+  }
+
+  .cart-page__continue {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gap-2xs);
+    min-height: var(--minimum-touch-target);
+    margin-block-start: var(--margin-md);
+    color: var(--color-foreground);
+    text-underline-offset: 0.3em;
+  }
+
+  .cart-page__continue:hover {
+    text-decoration-color: var(--cart-accent);
+  }
+
+  [dir='rtl'] .cart-page__continue-arrow {
+    transform: scaleX(-1);
+  }
+
+  .cart-page .cart-summary .cart-summary__inner {
+    padding: var(--padding-xl);
+    border: 1px solid rgb(var(--color-foreground-rgb) / var(--opacity-10-25));
+    border-block-start: 3px solid var(--cart-accent);
+    border-radius: 4px;
+  }
+
+  .cart-page .cart-summary .cart-summary__inner:not([class*='color-custom']) {
+    background-color: rgb(var(--color-foreground-rgb) / 0.03);
+  }
+
+  @media screen and (min-width: 750px) {
+    .cart-page .cart-page__summary {
+      grid-row: 2 / -1;
+      margin-block-start: var(--margin-lg);
+    }
+
+    .cart-page .cart-items .cart-items__table tbody .cart-items__table-row {
+      grid-template-columns: 8rem minmax(0, 1fr) auto;
+      grid-template-rows: min-content 1fr;
+      grid-template-areas:
+        'media details price'
+        'media quantity price'
+        'media error error';
+      column-gap: var(--gap-xl);
+      padding: var(--padding-lg);
+    }
+
+    .cart-page .cart-items__price {
+      text-align: end;
     }
   }
 {% endstylesheet %}

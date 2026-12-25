@@ -278,6 +278,10 @@
               {% endif %}
             {% endif %}
             {% if block_settings.filter_style == 'horizontal' %}
+              {% if request.page_type == 'collection' %}
+                {% render 'collection-search', form_id: 'CollectionSearchForm-desktop' %}
+              {% endif %}
+
               <div
                 class="products-count-wrapper"
                 data-testid="products-count"
@@ -312,6 +316,12 @@
       </facets-form-component>
     </div>
   </div>
+
+  {% if request.page_type == 'collection' %}
+    <div class="collection-search-mobile">
+      {% render 'collection-search', form_id: 'CollectionSearchForm-mobile' %}
+    </div>
+  {% endif %}
 
   <div
     class="

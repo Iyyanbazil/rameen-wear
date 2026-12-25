@@ -195,6 +195,7 @@
     "piece_set": "{{ number }}-piece set",
     "save_amount": "Save {{ amount }}",
     "all_products_tab": "All",
+    "products_menu_link": "Products",
     "loading_products": "Loading products",
     "products_loaded": "Products loaded",
     "products_load_error": "Products could not be loaded. Please try again.",

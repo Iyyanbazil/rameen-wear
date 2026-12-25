@@ -72,7 +72,37 @@
   </div>
 
   {% capture list_items %}
-    {% if source_collection != blank and shop.products_count != 0 %}
+    {% if source_collection != blank and shop.products_count != 0 and show_tabs %}
+      {% comment %}
+        In-stock products come first and sold-out products last. The order has to
+        cover the whole collection, so every product is rendered at once (up to 250)
+        and the load more control stays hidden.
+      {% endcomment %}
+      {% paginate source_collection.products by 250 %}
+        {% for sold_out_pass in (0..1) %}
+          {% for product in source_collection.products %}
+            {% liquid
+              assign in_current_pass = false
+              if sold_out_pass == 0 and product.available
+                assign in_current_pass = true
+              elsif sold_out_pass == 1 and product.available == false
+                assign in_current_pass = true
+              endif
+            %}
+            {% if in_current_pass %}
+              <div class="resource-list__item">
+                {% content_for 'block',
+                  type: '_product-card',
+                  id: 'static-product-card',
+                  closest.product: product,
+                  product_view_context: 'collection'
+                %}
+              </div>
+            {% endif %}
+          {% endfor %}
+        {% endfor %}
+      {% endpaginate %}
+    {% elsif source_collection != blank and shop.products_count != 0 %}
       {% paginate source_collection.products by max_items %}
         {% assign current_page = paginate.current_page %}
         {% assign total_pages = paginate.pages %}

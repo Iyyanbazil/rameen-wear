@@ -8,6 +8,17 @@
  * ------------------------------------------------------------
  */{
   "sections": {
+    "cover": {
+      "type": "collection-banner",
+      "settings": {
+        "use_theme_banner": true,
+        "show_description": false,
+        "height": 520,
+        "mobile_height": 340,
+        "text_color": "#ffffff",
+        "overlay_opacity": 0
+      }
+    },
     "collection_list_Y66Rtq": {
       "type": "main-collection-list",
       "blocks": {
@@ -47,11 +58,16 @@
             "padding-inline-end": 0
           },
           "blocks": {
+            "heading_divider": {
+              "type": "ornamental-divider",
+              "settings": {},
+              "blocks": {}
+            },
             "text_xpXCCq": {
               "type": "text",
               "name": "t:names.text",
               "settings": {
-                "text": "<h1>Shop by Category</h1>",
+                "text": "<h1>All collections</h1>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "center",
@@ -65,7 +81,7 @@
                 "background_color": "#00000026",
                 "corner_radius": 0,
                 "padding-block-start": 0,
-                "padding-block-end": 16,
+                "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
               },
@@ -73,7 +89,8 @@
             }
           },
           "block_order": [
-            "text_xpXCCq"
+            "text_xpXCCq",
+            "heading_divider"
           ]
         },
         "static-collection-card": {
@@ -162,6 +179,8 @@
     }
   },
   "order": [
+    "cover",
     "collection_list_Y66Rtq"
   ]
 }
+

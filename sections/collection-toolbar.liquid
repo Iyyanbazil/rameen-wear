@@ -1,0 +1,235 @@
+{% comment %}
+  Section contract.
+  Collection page heading, product search, and collection tabs matching the home
+  page product list. The tabs are plain links between collection pages.
+  @example
+  <!-- Place between the collection banner and the product grid in a collection template. -->
+{% endcomment %}
+
+{% liquid
+  assign heading = collection.title
+  if collection.handle == 'all' and section.settings.all_products_heading != blank
+    assign heading = section.settings.all_products_heading
+  endif
+
+  assign hidden_handles = '|'
+  for item in section.settings.hidden_collections
+    assign hidden_handles = hidden_handles | append: item.handle | append: '|'
+  endfor
+
+  if section.settings.tab_collections.size > 0
+    assign candidates = section.settings.tab_collections
+  else
+    assign candidates = collections
+  endif
+%}
+
+<div class="section section--page-width collection-toolbar">
+  <h1 class="collection-toolbar__heading h2">{{ heading | escape }}</h1>
+  {% render 'ornamental-divider', color: settings.color_palette.color1, class: 'collection-toolbar__divider' %}
+
+  {% if section.settings.show_search %}
+    {% render 'resource-list-styles' %}
+    {% # The search field itself is in the filter bar; these are its no-JavaScript forms. %}
+    <form id="CollectionSearchForm-desktop" action="{{ routes.search_url }}" method="get" role="search">
+      <input type="hidden" name="type" value="product">
+    </form>
+    <form id="CollectionSearchForm-mobile" action="{{ routes.search_url }}" method="get" role="search">
+      <input type="hidden" name="type" value="product">
+    </form>
+
+    <div
+      data-collection-search-source="{{ section.id }}"
+      data-search-url="{{ routes.search_url }}"
+      hidden
+    >
+      <div data-search-results>
+        {% if search.performed %}
+          {% paginate search.results by 48 %}
+            {% if search.results_count == 0 %}
+              <p class="collection-toolbar__summary" data-search-summary>
+                {{ 'accessibility.search_results_no_results' | t: query: search.terms }}
+              </p>
+            {% else %}
+              <p class="visually-hidden" data-search-summary>
+                {{ 'accessibility.search_results_count' | t: count: search.results_count, query: search.terms }}
+              </p>
+              <div
+                class="resource-list resource-list--grid"
+                style="
+                  --resource-list-column-gap-desktop: 16px;
+                  --resource-list-row-gap-desktop: 24px;
+                  --resource-list-columns: repeat(4, minmax(0, 1fr));
+                  --resource-list-columns-mobile: repeat(2, minmax(0, 1fr));
+                  --column-count-mobile: 2;
+                "
+              >
+                {% for item in search.results %}
+                  <div class="resource-list__item">
+                    {% content_for 'block',
+                      type: '_product-card',
+                      id: 'static-product-card',
+                      closest.product: item,
+                      product_view_context: 'collection'
+                    %}
+                  </div>
+                {% endfor %}
+              </div>
+            {% endif %}
+          {% endpaginate %}
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+
+  <nav
+    class="collection-toolbar__nav"
+    aria-label="{{ 'accessibility.filter_by_collection' | t | escape }}"
+  >
+    <ul class="collection-toolbar__list list-unstyled" role="list">
+      <li>
+        <a
+          class="collection-toolbar__tab"
+          href="{{ routes.all_products_collection_url }}"
+          {% if collection.handle == 'all' %}aria-current="page"{% endif %}
+        >
+          {{- 'content.all_products_tab' | t -}}
+        </a>
+      </li>
+      {% for item in candidates %}
+        {% liquid
+          assign handle_token = '|' | append: item.handle | append: '|'
+          if item.products_count == 0 or item.handle == 'all' or hidden_handles contains handle_token
+            continue
+          endif
+        %}
+        <li>
+          {% if item.metafields.custom.coming_soon.value %}
+            <span class="collection-toolbar__tab">
+              {{- item.title | escape }}
+              {% render 'coming-soon-badge', collection: item -%}
+            </span>
+          {% else %}
+            <a
+              class="collection-toolbar__tab"
+              href="{{ item.url }}"
+              {% if collection.handle == item.handle %}aria-current="page"{% endif %}
+            >
+              {{- item.title | escape -}}
+            </a>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
+</div>
+
+{% stylesheet %}
+  .collection-toolbar {
+    padding-block: var(--padding-3xl) var(--padding-md);
+  }
+
+  .collection-toolbar > * {
+    grid-column: 2;
+    min-width: 0;
+  }
+
+  .collection-toolbar__heading {
+    margin: 0;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+
+  .collection-toolbar__divider {
+    margin-block-start: var(--margin-sm);
+  }
+
+  .collection-toolbar__nav {
+    margin-block-start: var(--margin-xl);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .collection-toolbar__nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .collection-toolbar__list {
+    display: flex;
+    gap: var(--gap-xs);
+    width: max-content;
+    margin-block: 0;
+    margin-inline: auto;
+    padding: 4px;
+  }
+
+  .collection-toolbar__tab {
+    display: flex;
+    align-items: center;
+    gap: var(--gap-2xs);
+    min-height: 44px;
+    padding-inline: var(--padding-lg);
+    border: 1px solid rgb(var(--color-foreground-rgb) / 25%);
+    border-radius: 999px;
+    color: var(--color-foreground);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  a.collection-toolbar__tab:hover {
+    border-color: var(--color-foreground);
+  }
+
+  .collection-toolbar__tab[aria-current='page'] {
+    border-color: var(--color-foreground);
+    background: var(--color-foreground);
+    color: var(--color-background);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.collection_list",
+  "enabled_on": {
+    "templates": ["collection"]
+  },
+  "blocks": [
+    {
+      "type": "@theme"
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "all_products_heading",
+      "label": "t:content.heading",
+      "default": "All products"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "t:names.search",
+      "default": true
+    },
+    {
+      "type": "collection_list",
+      "id": "tab_collections",
+      "label": "t:settings.collection_list"
+    },
+    {
+      "type": "collection_list",
+      "id": "hidden_collections",
+      "label": "t:settings.hidden_collections"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.collection_list",
+      "category": "t:categories.collections"
+    }
+  ]
+}
+{% endschema %}
